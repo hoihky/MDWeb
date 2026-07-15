@@ -1,0 +1,8 @@
+{
+  "publishMode": "wechat",
+  "layoutTemplate": "layout",
+  "copyAssets": false,
+  "includeNavigation": false,
+  "includeTableOfContents": false,
+  "includePreviewWrapper": true
+}

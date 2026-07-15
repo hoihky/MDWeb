@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MDWeb.Application/MDWeb.Application.csproj" />
+    <Project Path="src/MDWeb.Cli/MDWeb.Cli.csproj" />
+    <Project Path="src/MDWeb.Core/MDWeb.Core.csproj" />
+    <Project Path="src/MDWeb.Infrastructure/MDWeb.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MDWeb.Tests/MDWeb.Tests.csproj" />
+  </Folder>
+</Solution>

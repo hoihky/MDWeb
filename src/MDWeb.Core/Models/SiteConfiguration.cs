@@ -1,0 +1,18 @@
+namespace MDWeb.Core.Models;
+
+/// <summary>
+/// Configuration for a static site generation run.
+/// </summary>
+public sealed class SiteConfiguration
+{
+    public required string SourceDirectory { get; init; }
+    public required string OutputDirectory { get; init; }
+    public required string ThemeDirectory { get; init; }
+    public string SiteTitle { get; init; } = "Documentation";
+    public string SiteDescription { get; init; } = "Generated documentation site";
+    public string BaseUrl { get; init; } = "/";
+    public string IndexFileName { get; init; } = "index.html";
+    public IReadOnlyList<string> ExcludePatterns { get; init; } = ["node_modules", ".git", "bin", "obj"];
+    public ThemeManifest ThemeManifest { get; init; } = ThemeManifest.SiteDefault;
+    public PdfExportOptions PdfExport { get; init; } = PdfExportOptions.Disabled;
+}
