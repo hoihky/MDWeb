@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture Overview · Documentation</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">Documentation</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">MDWeb Documentation</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">getting started</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../getting-started/installation.html" class="nav-link">Getting Started</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">guides</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../guides/architecture.html" class="nav-link">Architecture Overview</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../guides/writing-content.html" class="nav-link">Writing Content</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Architecture Overview</h1>
+          </header>
+          <div class="doc-body">
+            <h1 id="architecture-overview">Architecture Overview</h1>
+            <p>MDWeb is built with clean architecture principles and several well-known design patterns.</p>
+            <h2 id="solution-structure">Solution Structure</h2>
+            <pre><code>MDWeb/
+            ├── src/
+            │   ├── MDWeb.Core/           # Domain models &amp; interfaces
+            │   ├── MDWeb.Infrastructure/ # File I/O, Markdig, Scriban
+            │   ├── MDWeb.Application/    # Pipeline &amp; orchestration
+            │   └── MDWeb.Cli/            # CLI entry point (ASP.NET Core Host)
+            └── themes/default/           # HTML templates &amp; CSS
+            </code></pre>
+            <h2 id="design-patterns">Design Patterns</h2>
+            <h3 id="composite-pattern">Composite Pattern</h3>
+            <p><code>ContentFolder</code> and <code>MarkdownPage</code> form a tree structure. Folders contain child nodes (pages or sub-folders), mirroring your filesystem.</p>
+            <h3 id="builder-pattern">Builder Pattern</h3>
+            <p><code>SiteBuilder</code> provides a fluent API to configure source, output, theme, and metadata before generation.</p>
+            <h3 id="strategy-pattern">Strategy Pattern</h3>
+            <ul>
+            <li><code>IMarkdownRenderer</code> — Swap Markdig for another parser</li>
+            <li><code>ITemplateEngine</code> — Swap Scriban for Razor or another engine</li>
+            </ul>
+            <h3 id="chain-of-responsibility">Chain of Responsibility</h3>
+            <p>The generation pipeline runs discrete steps in order:</p>
+            <ol>
+            <li><strong>Read Content</strong> — Scan folders and parse markdown</li>
+            <li><strong>Render Markdown</strong> — Convert <code>.md</code> to HTML</li>
+            <li><strong>Load Theme</strong> — Load Scriban templates</li>
+            <li><strong>Generate Pages</strong> — Render each page through the layout template</li>
+            <li><strong>Copy Assets</strong> — Copy CSS, JS, and fonts to output</li>
+            </ol>
+            <h3 id="facade-pattern">Facade Pattern</h3>
+            <p><code>SiteGenerator</code> provides a single <code>GenerateAsync()</code> entry point that hides pipeline complexity.</p>
+            <h2 id="dependency-injection">Dependency Injection</h2>
+            <p>The CLI uses <strong>ASP.NET Core Generic Host</strong> (<code>Microsoft.Extensions.Hosting</code>) for:</p>
+            <ul>
+            <li>Dependency injection container</li>
+            <li>Structured logging</li>
+            <li>Configuration (extensible for <code>appsettings.json</code>)</li>
+            </ul>
+            <pre><code class="language-csharp">var host = Host.CreateDefaultBuilder()
+                .ConfigureServices(services =&gt;
+                {
+                    services.AddMDWebApplication();
+                    services.AddMDWebInfrastructure(themeDir);
+                })
+                .Build();
+            </code></pre>
+            <h2 id="extension-points">Extension Points</h2>
+            <p>To customize MDWeb:</p>
+            <ol>
+            <li>Implement <code>IMarkdownRenderer</code> for custom markdown processing</li>
+            <li>Implement <code>ITemplateEngine</code> for a different template language</li>
+            <li>Add new <code>IGenerationStep</code> implementations and register them in DI</li>
+            <li>Create new themes under <code>themes/your-theme/</code></li>
+            </ol>
+
+          </div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>MDWeb</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#architecture-overview">Architecture Overview</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#solution-structure">Solution Structure</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#design-patterns">Design Patterns</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#composite-pattern">Composite Pattern</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#builder-pattern">Builder Pattern</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#strategy-pattern">Strategy Pattern</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#chain-of-responsibility">Chain of Responsibility</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#facade-pattern">Facade Pattern</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#dependency-injection">Dependency Injection</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#extension-points">Extension Points</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

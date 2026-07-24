@@ -12,20 +12,54 @@ internal sealed class LinkTargetIndex
 
     private readonly HashSet<string> _outputPaths;
     private readonly Dictionary<string, List<string>> _byFileName;
+    private readonly Dictionary<string, string> _outputToMarkdownPath;
 
-    private LinkTargetIndex(IEnumerable<string> outputPaths)
+    private LinkTargetIndex(IEnumerable<string> outputPaths, IReadOnlyDictionary<string, string> outputToMarkdownPath)
     {
         var paths = outputPaths.Select(NormalizePath).ToList();
         _outputPaths = new HashSet<string>(paths, StringComparer.OrdinalIgnoreCase);
         _byFileName = paths
             .GroupBy(p => Path.GetFileName(p)!, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => g.ToList(), StringComparer.OrdinalIgnoreCase);
+        _outputToMarkdownPath = new Dictionary<string, string>(outputToMarkdownPath, StringComparer.OrdinalIgnoreCase);
     }
 
-    public static LinkTargetIndex FromPages(IReadOnlyList<MarkdownPage> pages) =>
-        new(pages.Select(p => p.OutputRelativePath));
+    public static LinkTargetIndex FromPages(IReadOnlyList<MarkdownPage> pages)
+    {
+        var outputPaths = pages.Select(p => p.OutputRelativePath).ToList();
+        var map = pages.ToDictionary(
+            p => NormalizePath(p.OutputRelativePath),
+            p => NormalizePath(p.RelativePath),
+            StringComparer.OrdinalIgnoreCase);
+        return new LinkTargetIndex(outputPaths, map);
+    }
 
     public string? Resolve(string currentPageOutputPath, string href)
+    {
+        var target = ResolveTargetOutputPath(currentPageOutputPath, href);
+        return target is null
+            ? null
+            : FormatHref(target.Value.Path, currentPageOutputPath, target.Value.Fragment);
+    }
+
+    public string? ResolveMarkdownRelative(string currentPageMarkdownPath, string href)
+    {
+        var currentOutput = ToOutputPath(currentPageMarkdownPath);
+        var target = ResolveTargetOutputPath(currentOutput, href);
+        if (target is null)
+        {
+            return null;
+        }
+
+        if (!_outputToMarkdownPath.TryGetValue(target.Value.Path, out var targetMarkdown))
+        {
+            targetMarkdown = ToMarkdownPath(target.Value.Path);
+        }
+
+        return FormatHref(targetMarkdown, currentPageMarkdownPath, target.Value.Fragment);
+    }
+
+    private (string Path, string? Fragment)? ResolveTargetOutputPath(string currentPageOutputPath, string href)
     {
         if (!TrySplitHref(href, out var pathPart, out var fragment))
         {
@@ -36,16 +70,13 @@ internal sealed class LinkTargetIndex
         resolvedFromCurrent = NormalizeHtmlExtension(resolvedFromCurrent);
         if (_outputPaths.Contains(resolvedFromCurrent))
         {
-            return FormatHref(resolvedFromCurrent, currentPageOutputPath, fragment);
+            return (resolvedFromCurrent, fragment);
         }
 
-        var target = FindFuzzyTarget(resolvedFromCurrent) ?? FindFuzzyTarget(NormalizeHtmlExtension(pathPart));
-        if (target is null)
-        {
-            return null;
-        }
-
-        return FormatHref(target, currentPageOutputPath, fragment);
+        var target = FindFuzzyTarget(resolvedFromCurrent)
+                     ?? FindFuzzyTarget(NormalizeHtmlExtension(pathPart))
+                     ?? FindFuzzyTarget(NormalizeHtmlExtension(pathPart + ".html"));
+        return target is null ? null : (target, fragment);
     }
 
     private string? FindFuzzyTarget(string path)
@@ -197,9 +228,15 @@ internal sealed class LinkTargetIndex
             return false;
         }
 
-        return pathPart.EndsWith(".html", StringComparison.OrdinalIgnoreCase)
-               || pathPart.EndsWith(".htm", StringComparison.OrdinalIgnoreCase)
-               || pathPart.EndsWith(".md", StringComparison.OrdinalIgnoreCase);
+        if (pathPart.EndsWith(".html", StringComparison.OrdinalIgnoreCase)
+            || pathPart.EndsWith(".htm", StringComparison.OrdinalIgnoreCase)
+            || pathPart.EndsWith(".md", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        // Extensionless relative paths (e.g. part01/chapter, ../other/page)
+        return !pathPart.StartsWith('/');
     }
 
     private static string[] SplitPath(string path) =>
@@ -212,4 +249,10 @@ internal sealed class LinkTargetIndex
         path.EndsWith(".md", StringComparison.OrdinalIgnoreCase)
             ? Path.ChangeExtension(path, ".html")!.Replace('\\', '/')
             : path;
+
+    private static string ToOutputPath(string markdownRelativePath) =>
+        NormalizeHtmlExtension(NormalizePath(markdownRelativePath));
+
+    private static string ToMarkdownPath(string outputRelativePath) =>
+        Path.ChangeExtension(NormalizePath(outputRelativePath), ".md")!.Replace('\\', '/');
 }

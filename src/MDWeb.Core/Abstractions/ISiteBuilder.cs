@@ -13,5 +13,6 @@ public interface ISiteBuilder
     ISiteBuilder WithTitle(string title);
     ISiteBuilder WithDescription(string description);
     ISiteBuilder WithPdfExport(string? outputFilePath, bool pdfOnly = false);
+    ISiteBuilder WithFixMarkdownLinksOnDisk(bool fixOnDisk);
     SiteConfiguration Build();
 }

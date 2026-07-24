@@ -17,6 +17,7 @@ public static class DependencyInjection
         services.AddSingleton<SiteGenerationPipeline>();
 
         services.AddSingleton<IGenerationStep, ReadContentStep>();
+        services.AddSingleton<IGenerationStep, NormalizeMarkdownLinksStep>();
         services.AddSingleton<IGenerationStep, RenderMarkdownStep>();
         services.AddSingleton<IGenerationStep, RewriteLinksStep>();
         services.AddSingleton<IGenerationStep, PostProcessHtmlStep>();

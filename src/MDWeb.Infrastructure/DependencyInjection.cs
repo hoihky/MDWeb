@@ -19,6 +19,7 @@ public static class DependencyInjection
         services.AddSingleton<IThemeManifestLoader, FileSystemThemeManifestLoader>();
         services.AddSingleton<IContentReader, FileSystemContentReader>();
         services.AddSingleton<ILinkRewriter, InternalLinkRewriter>();
+        services.AddSingleton<IMarkdownLinkRewriter, MarkdownInternalLinkRewriter>();
         services.AddSingleton<ITemplateEngine, ScribanTemplateEngine>();
         services.AddSingleton<IOutputWriter, FileSystemOutputWriter>();
         services.AddSingleton<IDocumentComposer, MarkdownDocumentComposer>();

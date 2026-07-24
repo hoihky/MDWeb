@@ -15,4 +15,9 @@ public sealed class SiteConfiguration
     public IReadOnlyList<string> ExcludePatterns { get; init; } = ["node_modules", ".git", "bin", "obj"];
     public ThemeManifest ThemeManifest { get; init; } = ThemeManifest.SiteDefault;
     public PdfExportOptions PdfExport { get; init; } = PdfExportOptions.Disabled;
+
+    /// <summary>
+    /// When true, normalized <c>.md</c> links are written back to source markdown files on disk.
+    /// </summary>
+    public bool FixMarkdownLinksOnDisk { get; init; } = true;
 }

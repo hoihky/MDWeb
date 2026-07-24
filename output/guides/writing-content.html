@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing Content · Documentation</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">Documentation</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">MDWeb Documentation</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">getting started</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../getting-started/installation.html" class="nav-link">Getting Started</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">guides</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../guides/architecture.html" class="nav-link">Architecture Overview</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../guides/writing-content.html" class="nav-link">Writing Content</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Writing Content</h1>
+          </header>
+          <div class="doc-body">
+            <h1 id="writing-content">Writing Content</h1>
+            <p>MDWeb supports standard Markdown plus extensions for technical documentation.</p>
+            <h2 id="headings">Headings</h2>
+            <p>Use <code>#</code> through <code>######</code> for headings. A table of contents is auto-generated from <code>h2</code>–<code>h4</code> headings on each page.</p>
+            <h2 id="code-blocks">Code Blocks</h2>
+            <p>Fenced code blocks are rendered with syntax-friendly styling:</p>
+            <pre><code class="language-csharp">public class HelloWorld
+            {
+                public static void Main()
+                {
+                    Console.WriteLine(&quot;Hello, MDWeb!&quot;);
+                }
+            }
+            </code></pre>
+            <p>Inline <code>code</code> is also supported.</p>
+            <h2 id="lists">Lists</h2>
+            <h3 id="unordered">Unordered</h3>
+            <ul>
+            <li>Item one</li>
+            <li>Item two
+            <ul>
+            <li>Nested item</li>
+            </ul>
+            </li>
+            </ul>
+            <h3 id="ordered">Ordered</h3>
+            <ol>
+            <li>First step</li>
+            <li>Second step</li>
+            <li>Third step</li>
+            </ol>
+            <h3 id="task-lists">Task Lists</h3>
+            <ul class="contains-task-list">
+            <li class="task-list-item"><input disabled="disabled" type="checkbox" checked="checked" /> Read the getting started guide</li>
+            <li class="task-list-item"><input disabled="disabled" type="checkbox" checked="checked" /> Generate your first site</li>
+            <li class="task-list-item"><input disabled="disabled" type="checkbox" /> Customize the theme</li>
+            <li class="task-list-item"><input disabled="disabled" type="checkbox" /> Deploy to production</li>
+            </ul>
+            <h2 id="tables">Tables</h2>
+            <table class="table">
+            <thead>
+            <tr>
+            <th>Syntax</th>
+            <th>Result</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>**bold**</code></td>
+            <td><strong>bold</strong></td>
+            </tr>
+            <tr>
+            <td><code>*italic*</code></td>
+            <td><em>italic</em></td>
+            </tr>
+            <tr>
+            <td><code>`code`</code></td>
+            <td><code>code</code></td>
+            </tr>
+            </tbody>
+            </table>
+            <h2 id="blockquotes">Blockquotes</h2>
+            <blockquote class="blockquote">
+            <p>Good documentation is written for the reader, not the author.
+            Keep sentences short and examples practical.</p>
+            </blockquote>
+            <h2 id="links-and-images">Links and Images</h2>
+            <pre><code class="language-markdown">[MDWeb on GitHub](https://github.com)
+            ![Alt text](./images/diagram.png)
+            </code></pre>
+            <p>Place images in your content folder and reference them with relative paths.</p>
+            <h2 id="tips">Tips</h2>
+            <ol>
+            <li>Use <code>index.md</code> or <code>README.md</code> as your home page</li>
+            <li>Name files with kebab-case for clean URLs (<code>my-guide.md</code> → <code>my-guide.html</code>)</li>
+            <li>Group related pages in sub-folders for logical navigation</li>
+            </ol>
+
+          </div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>MDWeb</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#writing-content">Writing Content</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#headings">Headings</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#code-blocks">Code Blocks</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#lists">Lists</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#unordered">Unordered</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#ordered">Ordered</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#task-lists">Task Lists</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#tables">Tables</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#blockquotes">Blockquotes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#links-and-images">Links and Images</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#tips">Tips</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

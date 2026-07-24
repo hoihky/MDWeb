@@ -14,7 +14,7 @@ Turn folders of Markdown files into beautiful, deployable documentation websites
 - Watch mode — rebuild automatically when content or theme files change
 - Clean architecture with dependency injection (ASP.NET Core Generic Host)
 - Extensible pipeline — swap renderers, templates, or add new steps
-- **Automatic internal link rewriting** — fixes shortened folder names in markdown links (e.g. `foundations/` → `1-foundations/`)
+- **Automatic internal link rewriting** — normalizes markdown sources to relative `.md` links (IDE/GitHub-friendly) and rewrites HTML output to correct `.html` paths (e.g. `foundations/` → `1-foundations/`)
 - **WeChat publishing theme** — export Markdown as inline-styled HTML for 微信公众号 articles
 - **PDF export** — combine all markdown pages into a single PDF via headless Chrome (PuppeteerSharp)
 

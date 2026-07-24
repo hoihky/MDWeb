@@ -14,6 +14,7 @@ public sealed class SiteBuilder(IThemeManifestLoader themeManifestLoader) : ISit
     private string _title = "Documentation";
     private string _description = "Generated documentation site";
     private PdfExportOptions _pdfExport = PdfExportOptions.Disabled;
+    private bool _fixMarkdownLinksOnDisk = true;
 
     public ISiteBuilder WithSource(string sourceDirectory)
     {
@@ -56,6 +57,12 @@ public sealed class SiteBuilder(IThemeManifestLoader themeManifestLoader) : ISit
         return this;
     }
 
+    public ISiteBuilder WithFixMarkdownLinksOnDisk(bool fixOnDisk)
+    {
+        _fixMarkdownLinksOnDisk = fixOnDisk;
+        return this;
+    }
+
     public SiteConfiguration Build()
     {
         if (string.IsNullOrWhiteSpace(_sourceDirectory))
@@ -81,7 +88,8 @@ public sealed class SiteBuilder(IThemeManifestLoader themeManifestLoader) : ISit
             SiteTitle = _title,
             SiteDescription = _description,
             ThemeManifest = themeManifestLoader.Load(Path.GetFullPath(_themeDirectory)),
-            PdfExport = _pdfExport
+            PdfExport = _pdfExport,
+            FixMarkdownLinksOnDisk = _fixMarkdownLinksOnDisk
         };
     }
 }

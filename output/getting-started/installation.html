@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Started · Documentation</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">Documentation</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">MDWeb Documentation</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">getting started</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../getting-started/installation.html" class="nav-link">Getting Started</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">guides</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../guides/architecture.html" class="nav-link">Architecture Overview</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../guides/writing-content.html" class="nav-link">Writing Content</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Getting Started</h1>
+          </header>
+          <div class="doc-body">
+            <h1 id="getting-started">Getting Started</h1>
+            <p>This guide walks you through creating your first documentation site with MDWeb.</p>
+            <h2 id="prerequisites">Prerequisites</h2>
+            <ul>
+            <li><a href="https://dotnet.microsoft.com/download">.NET SDK 10+</a></li>
+            <li>A folder of <code>.md</code> files (optionally organized in sub-folders)</li>
+            </ul>
+            <h2 id="project-layout">Project Layout</h2>
+            <p>Your content folder might look like this:</p>
+            <pre><code>my-docs/
+            ├── index.md
+            ├── getting-started/
+            │   └── installation.md
+            └── guides/
+                └── writing.md
+            </code></pre>
+            <p>Each markdown file becomes one HTML page. Folder structure becomes the sidebar navigation.</p>
+            <h2 id="generate-your-site">Generate Your Site</h2>
+            <pre><code class="language-bash">dotnet run --project src/MDWeb.Cli -- \
+              -s ./my-docs \
+              -o ./site \
+              -t ./themes/default \
+              --title &quot;My Project&quot;
+            </code></pre>
+            <h3 id="cli-options">CLI Options</h3>
+            <table class="table">
+            <thead>
+            <tr>
+            <th>Option</th>
+            <th>Short</th>
+            <th>Description</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>--source</code></td>
+            <td><code>-s</code></td>
+            <td>Input folder with markdown files</td>
+            </tr>
+            <tr>
+            <td><code>--output</code></td>
+            <td><code>-o</code></td>
+            <td>Output folder for generated HTML</td>
+            </tr>
+            <tr>
+            <td><code>--theme</code></td>
+            <td><code>-t</code></td>
+            <td>Theme directory (templates + assets)</td>
+            </tr>
+            <tr>
+            <td><code>--title</code></td>
+            <td></td>
+            <td>Site title shown in header</td>
+            </tr>
+            <tr>
+            <td><code>--description</code></td>
+            <td><code>-d</code></td>
+            <td>Meta description for SEO</td>
+            </tr>
+            </tbody>
+            </table>
+            <h2 id="front-matter">Front Matter</h2>
+            <p>Add YAML front matter at the top of any markdown file:</p>
+            <pre><code class="language-yaml">---
+            title: Custom Page Title
+            order: 2
+            ---
+            </code></pre>
+            <ul>
+            <li><code>title</code> — Display name in navigation and page heading</li>
+            <li><code>order</code> — Sort order among siblings (lower numbers first)</li>
+            </ul>
+            <h2 id="deploy">Deploy</h2>
+            <p>Copy the output folder to any static host:</p>
+            <ul>
+            <li><strong>GitHub Pages</strong> — Push <code>output/</code> to <code>gh-pages</code> branch</li>
+            <li><strong>Netlify / Vercel</strong> — Point build output to your <code>output</code> directory</li>
+            <li><strong>Local preview</strong> — <code>npx serve output</code> or open <code>index.html</code> directly</li>
+            </ul>
+
+          </div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>MDWeb</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#getting-started">Getting Started</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#prerequisites">Prerequisites</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#project-layout">Project Layout</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#generate-your-site">Generate Your Site</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#cli-options">CLI Options</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#front-matter">Front Matter</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#deploy">Deploy</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

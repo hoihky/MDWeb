@@ -76,6 +76,11 @@ internal static class Program
             siteBuilder = siteBuilder.WithPdfExport(options.PdfOutput, options.PdfOnly);
         }
 
+        if (!options.FixMarkdownLinksOnDisk)
+        {
+            siteBuilder = siteBuilder.WithFixMarkdownLinksOnDisk(false);
+        }
+
         var config = siteBuilder.Build();
 
         Console.WriteLine("MDWeb — Generating site...");
@@ -174,6 +179,9 @@ internal static class Program
                 case "--pdf-output":
                     options.PdfOutput = NextValue(args, ref i);
                     break;
+                case "--no-fix-markdown-links":
+                    options.FixMarkdownLinksOnDisk = false;
+                    break;
             }
         }
 
@@ -208,6 +216,7 @@ internal static class Program
               --export-pdf             Also export all markdown as a single PDF
               --pdf-only               Export PDF only (skip HTML site generation)
               --pdf-output <file>      PDF output file path (default: <output>/document.pdf)
+              --no-fix-markdown-links  Do not rewrite source .md link targets on disk
               -h, --help               Show help
 
             Themes:
@@ -247,5 +256,6 @@ internal static class Program
         public bool ExportPdf { get; set; }
         public bool PdfOnly { get; set; }
         public string? PdfOutput { get; set; }
+        public bool FixMarkdownLinksOnDisk { get; set; } = true;
     }
 }
