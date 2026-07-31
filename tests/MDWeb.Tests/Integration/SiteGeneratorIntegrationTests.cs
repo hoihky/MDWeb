@@ -70,6 +70,31 @@ public class SiteGeneratorIntegrationTests : IDisposable
         Assert.Contains("highlight.min.js", indexHtml);
         Assert.Contains("mermaid.min.js", indexHtml);
         Assert.Contains("language-csharp", indexHtml);
+        Assert.Contains("doc-footer", indexHtml);
+        Assert.Contains(SiteFooterDefaults.Html, indexHtml);
+    }
+
+    [Fact]
+    public async Task GenerateAsync_WithCustomFooter_RendersFooterHtml()
+    {
+        var provider = TestServiceProvider.Create(TestPaths.DefaultTheme);
+
+        var generator = provider.GetRequiredService<ISiteGenerator>();
+        var config = new SiteConfiguration
+        {
+            SourceDirectory = _sourceDir,
+            OutputDirectory = _outputDir,
+            ThemeDirectory = TestPaths.DefaultTheme,
+            SiteTitle = "Test Site",
+            FooterHtml = "<p>Custom footer from config</p>"
+        };
+
+        var result = await generator.GenerateAsync(config);
+
+        Assert.True(result.Success, string.Join("; ", result.Errors));
+        var indexHtml = await File.ReadAllTextAsync(Path.Combine(_outputDir, "index.html"));
+        Assert.Contains("<p>Custom footer from config</p>", indexHtml);
+        Assert.DoesNotContain(SiteFooterDefaults.Html, indexHtml);
     }
 
     [Fact]

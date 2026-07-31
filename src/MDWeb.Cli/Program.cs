@@ -81,7 +81,25 @@ internal static class Program
             siteBuilder = siteBuilder.WithFixMarkdownLinksOnDisk(false);
         }
 
-        var config = siteBuilder.Build();
+        if (!string.IsNullOrWhiteSpace(options.Footer))
+        {
+            siteBuilder = siteBuilder.WithFooter(options.Footer);
+        }
+        else if (!string.IsNullOrWhiteSpace(options.FooterFile))
+        {
+            siteBuilder = siteBuilder.WithFooterFile(options.FooterFile);
+        }
+
+        SiteConfiguration config;
+        try
+        {
+            config = siteBuilder.Build();
+        }
+        catch (FileNotFoundException ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+            return 1;
+        }
 
         Console.WriteLine("MDWeb — Generating site...");
         Console.WriteLine($"  Source:  {config.SourceDirectory}");
@@ -182,6 +200,12 @@ internal static class Program
                 case "--no-fix-markdown-links":
                     options.FixMarkdownLinksOnDisk = false;
                     break;
+                case "--footer":
+                    options.Footer = NextValue(args, ref i);
+                    break;
+                case "--footer-file":
+                    options.FooterFile = NextValue(args, ref i);
+                    break;
             }
         }
 
@@ -217,6 +241,8 @@ internal static class Program
               --pdf-only               Export PDF only (skip HTML site generation)
               --pdf-output <file>      PDF output file path (default: <output>/document.pdf)
               --no-fix-markdown-links  Do not rewrite source .md link targets on disk
+              --footer <html>          Footer HTML fragment
+              --footer-file <path>     Footer HTML fragment read from a file
               -h, --help               Show help
 
             Themes:
@@ -257,5 +283,7 @@ internal static class Program
         public bool PdfOnly { get; set; }
         public string? PdfOutput { get; set; }
         public bool FixMarkdownLinksOnDisk { get; set; } = true;
+        public string? Footer { get; set; }
+        public string? FooterFile { get; set; }
     }
 }

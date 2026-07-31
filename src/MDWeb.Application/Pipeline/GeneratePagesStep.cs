@@ -53,7 +53,8 @@ public sealed class GeneratePagesStep(
                 AssetPrefix = pathPrefix,
                 RelPrefix = pathPrefix,
                 HomeUrl = $"{pathPrefix}{homePage.OutputRelativePath}",
-                IncludePreviewWrapper = manifest.IncludePreviewWrapper
+                IncludePreviewWrapper = manifest.IncludePreviewWrapper,
+                FooterHtml = context.Configuration.FooterHtml
             };
 
             var html = await templateEngine.RenderAsync(templateName, model, cancellationToken);
@@ -79,4 +80,5 @@ internal sealed class PageViewModel
     public required string RelPrefix { get; init; }
     public required string HomeUrl { get; init; }
     public bool IncludePreviewWrapper { get; init; }
+    public required string FooterHtml { get; init; }
 }

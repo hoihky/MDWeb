@@ -14,5 +14,7 @@ public interface ISiteBuilder
     ISiteBuilder WithDescription(string description);
     ISiteBuilder WithPdfExport(string? outputFilePath, bool pdfOnly = false);
     ISiteBuilder WithFixMarkdownLinksOnDisk(bool fixOnDisk);
+    ISiteBuilder WithFooter(string? footerHtml);
+    ISiteBuilder WithFooterFile(string? footerFilePath);
     SiteConfiguration Build();
 }

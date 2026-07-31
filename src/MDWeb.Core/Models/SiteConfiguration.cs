@@ -20,4 +20,9 @@ public sealed class SiteConfiguration
     /// When true, normalized <c>.md</c> links are written back to source markdown files on disk.
     /// </summary>
     public bool FixMarkdownLinksOnDisk { get; init; } = true;
+
+    /// <summary>
+    /// HTML fragment rendered inside the page footer (default theme <c>doc-footer</c>).
+    /// </summary>
+    public string FooterHtml { get; init; } = SiteFooterDefaults.Html;
 }

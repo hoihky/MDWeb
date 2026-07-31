@@ -51,12 +51,21 @@ public sealed class ScribanTemplateEngine : ITemplateEngine
 
         // Inject HTML body after render to avoid Scriban re-indenting multiline markup/code blocks.
         const string contentPlaceholder = "__MDWEB_CONTENT__";
+        const string footerPlaceholder = "__MDWEB_FOOTER__";
         string? rawContent = null;
+        string? rawFooter = null;
         var contentProperty = model.GetType().GetProperty("Content");
         if (contentProperty?.GetValue(model) is string html)
         {
             rawContent = html;
             scriptObject["content"] = string.Empty;
+        }
+
+        var footerProperty = model.GetType().GetProperty("FooterHtml");
+        if (footerProperty?.GetValue(model) is string footerHtml)
+        {
+            rawFooter = footerHtml;
+            scriptObject["footer_html"] = string.Empty;
         }
 
         context.PushGlobal(scriptObject);
@@ -65,6 +74,11 @@ public sealed class ScribanTemplateEngine : ITemplateEngine
         if (rawContent is not null)
         {
             result = result.Replace(contentPlaceholder, rawContent, StringComparison.Ordinal);
+        }
+
+        if (rawFooter is not null)
+        {
+            result = result.Replace(footerPlaceholder, rawFooter, StringComparison.Ordinal);
         }
 
         return Task.FromResult(result);
