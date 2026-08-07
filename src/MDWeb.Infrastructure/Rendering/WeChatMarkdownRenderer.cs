@@ -1,7 +1,6 @@
 using System.Text;
 using System.Text.RegularExpressions;
 using Markdig;
-using Markdig.Extensions.AutoIdentifiers;
 using Markdig.Syntax;
 using Markdig.Syntax.Inlines;
 using MDWeb.Core.Abstractions;
@@ -14,24 +13,14 @@ namespace MDWeb.Infrastructure.Rendering;
 /// </summary>
 public sealed class WeChatMarkdownRenderer : IMarkdownRenderer
 {
-    private readonly MarkdownPipeline _pipeline;
-
-    public WeChatMarkdownRenderer()
-    {
-        _pipeline = new MarkdownPipelineBuilder()
-            .UseAdvancedExtensions()
-            .UsePipeTables()
-            .UseGridTables()
-            .UseTaskLists()
-            .UseEmojiAndSmiley()
-            .Build();
-    }
+    private readonly MarkdownPipeline _pipeline = MarkdownPipelineFactory.CreateWeChatPipeline();
 
     public MarkdownRenderResult Render(string markdown)
     {
         var document = Markdown.Parse(markdown, _pipeline);
         var html = Markdown.ToHtml(document, _pipeline);
         html = CodeBlockIndentFixer.Fix(html);
+        html = CodeSnippetOperatorNormalizer.Normalize(html);
         var headings = ExtractHeadings(document);
 
         return new MarkdownRenderResult

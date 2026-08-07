@@ -98,6 +98,45 @@ public class SiteGeneratorIntegrationTests : IDisposable
     }
 
     [Fact]
+    public async Task GenerateAsync_PreservesComparisonOperatorsInCodeSnippets()
+    {
+        var source = TestPaths.CreateTempDirectory("ops-source");
+        var output = TestPaths.CreateTempDirectory("ops-output");
+        File.WriteAllText(Path.Combine(source, "operators.md"), """
+            ---
+            title: Operators
+            ---
+            ```csharp
+            if (x <= y && a >= b && c != d) {}
+            ```
+
+            Inline `x <= y`.
+            """);
+
+        var provider = TestServiceProvider.Create(TestPaths.DefaultTheme);
+        var generator = provider.GetRequiredService<ISiteGenerator>();
+        var config = new SiteConfiguration
+        {
+            SourceDirectory = source,
+            OutputDirectory = output,
+            ThemeDirectory = TestPaths.DefaultTheme,
+            SiteTitle = "Ops Test"
+        };
+
+        var result = await generator.GenerateAsync(config);
+
+        Assert.True(result.Success, string.Join("; ", result.Errors));
+        var html = await File.ReadAllTextAsync(Path.Combine(output, "operators.html"));
+        Assert.Contains("x &lt;= y", html);
+        Assert.Contains("a &gt;= b", html);
+        Assert.Contains("c != d", html);
+        Assert.DoesNotContain("≤", html);
+        Assert.DoesNotContain("≥", html);
+        Assert.DoesNotContain("≠", html);
+        Assert.DoesNotContain("⇐", html);
+    }
+
+    [Fact]
     public async Task GenerateAsync_RewritesShortenedInternalLinks()
     {
         var provider = TestServiceProvider.Create(TestPaths.DefaultTheme);

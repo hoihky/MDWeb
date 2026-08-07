@@ -30,6 +30,70 @@ public class MarkdigMarkdownRendererTests
     }
 
     [Fact]
+    public void Render_FencedCodeBlock_PreservesComparisonOperators()
+    {
+        var result = _renderer.Render("""
+            ```csharp
+            if (x <= y && a >= b && c != d)
+            {
+                return true;
+            }
+            ```
+            """);
+
+        Assert.Contains("x &lt;= y", result.Html);
+        Assert.Contains("a &gt;= b", result.Html);
+        Assert.Contains("c != d", result.Html);
+        Assert.DoesNotContain("≤", result.Html);
+        Assert.DoesNotContain("≥", result.Html);
+        Assert.DoesNotContain("≠", result.Html);
+    }
+
+    [Fact]
+    public void Render_FencedCodeBlock_PreservesComparisonOperators_EvenWithSmileyPatterns()
+    {
+        var result = _renderer.Render("""
+            ```csharp
+            if (x <= y && a >= b && c != d) {}
+            var arrow = <=>;
+            ```
+            """);
+
+        Assert.Contains("&lt;=", result.Html);
+        Assert.Contains("&gt;=", result.Html);
+        Assert.Contains("!=", result.Html);
+        Assert.DoesNotContain("⇐", result.Html);
+        Assert.DoesNotContain("≤", result.Html);
+        Assert.DoesNotContain("≥", result.Html);
+        Assert.DoesNotContain("≠", result.Html);
+    }
+
+    [Fact]
+    public void Render_ProperlyIndentedCodeBlock_PreservesComparisonOperators()
+    {
+        var result = _renderer.Render("    if (x <= y && a >= b && c != d)\n");
+
+        Assert.Contains("&lt;=", result.Html);
+        Assert.Contains("&gt;=", result.Html);
+        Assert.Contains("!=", result.Html);
+        Assert.DoesNotContain("⇐", result.Html);
+        Assert.DoesNotContain("≤", result.Html);
+    }
+
+    [Fact]
+    public void Render_InlineCode_PreservesComparisonOperators()
+    {
+        var result = _renderer.Render("Use `x <= y`, `a >= b`, and `c != d` in expressions.");
+
+        Assert.Contains("<code>x &lt;= y</code>", result.Html);
+        Assert.Contains("<code>a &gt;= b</code>", result.Html);
+        Assert.Contains("<code>c != d</code>", result.Html);
+        Assert.DoesNotContain("≤", result.Html);
+        Assert.DoesNotContain("≥", result.Html);
+        Assert.DoesNotContain("≠", result.Html);
+    }
+
+    [Fact]
     public void Render_ExtractsHeadingsForTableOfContents()
     {
         var result = _renderer.Render("""

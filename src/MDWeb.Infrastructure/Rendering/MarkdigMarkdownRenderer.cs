@@ -1,7 +1,6 @@
 using System.Text;
 using System.Text.RegularExpressions;
 using Markdig;
-using Markdig.Extensions.AutoIdentifiers;
 using Markdig.Syntax;
 using MDWeb.Core.Abstractions;
 using MDWeb.Core.Models;
@@ -13,27 +12,14 @@ namespace MDWeb.Infrastructure.Rendering;
 /// </summary>
 public sealed class MarkdigMarkdownRenderer : IMarkdownRenderer
 {
-    private readonly MarkdownPipeline _pipeline;
-
-    public MarkdigMarkdownRenderer()
-    {
-        _pipeline = new MarkdownPipelineBuilder()
-            .UseAdvancedExtensions()
-            .UseDiagrams()
-            .UseAutoIdentifiers(AutoIdentifierOptions.GitHub)
-            .UsePipeTables()
-            .UseGridTables()
-            .UseTaskLists()
-            .UseEmojiAndSmiley()
-            .UseBootstrap()
-            .Build();
-    }
+    private readonly MarkdownPipeline _pipeline = MarkdownPipelineFactory.CreateSitePipeline();
 
     public MarkdownRenderResult Render(string markdown)
     {
         var document = Markdown.Parse(markdown, _pipeline);
         var html = Markdown.ToHtml(document, _pipeline);
         html = CodeBlockIndentFixer.Fix(html);
+        html = CodeSnippetOperatorNormalizer.Normalize(html);
         var headings = ExtractHeadings(document);
 
         return new MarkdownRenderResult
