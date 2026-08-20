@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
 </head>
 <body>
   <div class="site">
@@ -231,7 +232,7 @@
 
         <section id="quick-start">
           <h2 class="section-title">Quick start</h2>
-          <pre><code>dotnet build
+          <pre><code class="language-bash">dotnet build
 
 dotnet run --project src/MDWeb.Cli -- \
   --source ./sample-content \
@@ -279,5 +280,7 @@ npx serve output</code></pre>
       </aside>
     </main>
   </div>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/docs.js"></script>
 </body>
 </html>

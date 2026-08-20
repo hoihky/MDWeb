@@ -229,13 +229,16 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   overflow-x: auto;
   line-height: 1.55;
   border-radius: var(--radius);
-  background: var(--code-bg);
-  color: var(--code-text);
   font-family: var(--font-mono);
   font-size: 0.85rem;
   font-variant-ligatures: none;
   font-feature-settings: "liga" 0, "calt" 0;
   white-space: pre;
+}
+
+.doc-body pre > code:not(.hljs) {
+  background: var(--code-bg);
+  color: var(--code-text);
 }
 
 .doc-body .mermaid {
@@ -657,13 +660,16 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   overflow-x: auto;
   line-height: 1.55;
   border-radius: var(--radius);
-  background: var(--code-bg);
-  color: var(--code-text);
   font-family: var(--font-mono);
   font-size: 0.85rem;
   font-variant-ligatures: none;
   font-feature-settings: "liga" 0, "calt" 0;
   white-space: pre;
+}
+
+.portfolio-main pre > code:not(.hljs) {
+  background: var(--code-bg);
+  color: var(--code-text);
 }
 
 .portfolio-main :not(pre) > code {

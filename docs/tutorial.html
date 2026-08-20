@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
 </head>
 <body>
   <div class="site">
@@ -63,7 +64,7 @@
         </table>
 
         <h3>High-level flow</h3>
-        <pre><code>Markdown Folder → Read Content → Normalize Links → Render Markdown
+        <pre><code class="language-plaintext">Markdown Folder → Read Content → Normalize Links → Render Markdown
   → Rewrite Links → Post-Process → Load Theme → Generate Pages
   → Copy Assets → (optional) Export PDF → Static Website</code></pre>
 
@@ -125,7 +126,7 @@
 
         <h2 id="step-1">4. Step 1: Solution setup</h2>
         <p>Create the solution and projects:</p>
-        <pre><code>dotnet new sln -n MDWeb
+        <pre><code class="language-bash">dotnet new sln -n MDWeb
 dotnet new classlib -n MDWeb.Core -o src/MDWeb.Core
 dotnet new classlib -n MDWeb.Infrastructure -o src/MDWeb.Infrastructure
 dotnet new classlib -n MDWeb.Application -o src/MDWeb.Application
@@ -141,7 +142,7 @@ dotnet add src/MDWeb.Cli reference src/MDWeb.Application src/MDWeb.Infrastructur
         <h2 id="step-2">5. Step 2: Core domain layer</h2>
         <h3>Composite pattern — content tree</h3>
         <p>The filesystem maps naturally to a composite tree:</p>
-        <pre><code>public abstract class ContentNode
+        <pre><code class="language-csharp">public abstract class ContentNode
 {
     public required string Name { get; init; }
     public required string RelativePath { get; init; }
@@ -166,7 +167,7 @@ public sealed class MarkdownPage : ContentNode
         </ul>
 
         <h3>Builder pattern — site configuration</h3>
-        <pre><code>var config = new SiteBuilder(manifestLoader)
+        <pre><code class="language-csharp">var config = new SiteBuilder(manifestLoader)
     .WithSource("./docs")
     .WithOutput("./site")
     .WithTheme("./themes/default")
@@ -177,7 +178,7 @@ public sealed class MarkdownPage : ContentNode
 
         <h3>Site context</h3>
         <p><code>SiteContext</code> is passed through every pipeline step, accumulating state:</p>
-        <pre><code>public sealed class SiteContext
+        <pre><code class="language-csharp">public sealed class SiteContext
 {
     public required SiteConfiguration Configuration { get; init; }
     public ContentFolder Root { get; set; } = null!;
@@ -194,7 +195,7 @@ public sealed class MarkdownPage : ContentNode
           <li>Parse YAML front matter (<code>title</code>, <code>order</code>)</li>
           <li>Sort children (home page first, then by order, then alphabetically)</li>
         </ol>
-        <pre><code>---
+        <pre><code class="language-yaml">---
 title: Installation Guide
 order: 2
 ---
@@ -204,14 +205,14 @@ order: 2
 
         <h3>Strategy pattern — markdown rendering</h3>
         <p><code>MarkdigMarkdownRenderer</code> implements <code>IMarkdownRenderer</code> with a shared pipeline factory:</p>
-        <pre><code>_pipeline = MarkdownPipelineFactory.CreateSitePipeline();
+        <pre><code class="language-csharp">_pipeline = MarkdownPipelineFactory.CreateSitePipeline();
 // Advanced extensions, diagrams, GitHub heading IDs,
 // pipe/grid tables, task lists, emoji-only mapping, Bootstrap</code></pre>
         <p>Swapping to another parser means implementing <code>IMarkdownRenderer</code> and registering it in DI.</p>
 
         <h3>Strategy pattern — template engine</h3>
         <p><code>ScribanTemplateEngine</code> loads <code>.scriban</code> templates from <code>themes/default/templates/</code>:</p>
-        <pre><code>scriptObject.Import(model, renamer: member =&gt; ToSnakeCase(member.Name));
+        <pre><code class="language-csharp">scriptObject.Import(model, renamer: member =&gt; ToSnakeCase(member.Name));
 // Page body is injected after render to avoid Scriban re-indenting HTML</code></pre>
         <p>Scriban is fast, lightweight, and ideal for static generation without the full Razor runtime.</p>
 
@@ -221,7 +222,7 @@ order: 2
         <h2 id="step-4">7. Step 4: Application pipeline</h2>
         <h3>Chain of responsibility</h3>
         <p>Each step implements <code>IGenerationStep</code>:</p>
-        <pre><code>public interface IGenerationStep
+        <pre><code class="language-csharp">public interface IGenerationStep
 {
     string Name { get; }
     Task ExecuteAsync(SiteContext context, CancellationToken cancellationToken = default);
@@ -246,7 +247,7 @@ order: 2
         </table>
 
         <h3>Facade pattern — SiteGenerator</h3>
-        <pre><code>public async Task&lt;GenerationResult&gt; GenerateAsync(SiteConfiguration configuration, ...)
+        <pre><code class="language-csharp">public async Task&lt;GenerationResult&gt; GenerateAsync(SiteConfiguration configuration, ...)
 {
     outputWriter.SetOutputDirectory(configuration.OutputDirectory);
     outputWriter.CleanOutputDirectory();
@@ -262,7 +263,7 @@ order: 2
 
         <h2 id="step-5">8. Step 5: CLI with ASP.NET Core Host</h2>
         <p>MDWeb uses the <strong>Generic Host</strong> for dependency injection and structured logging — even though it generates static files, not a web server:</p>
-        <pre><code>var host = Host.CreateDefaultBuilder()
+        <pre><code class="language-csharp">var host = Host.CreateDefaultBuilder()
     .ConfigureServices(services =&gt;
     {
         services.AddMDWebApplication();
@@ -279,7 +280,7 @@ var result = await generator.GenerateAsync(config);</code></pre>
 
         <h2 id="step-6">9. Step 6: Beautiful theme</h2>
         <p>A theme consists of:</p>
-        <pre><code>themes/default/
+        <pre><code class="language-plaintext">themes/default/
 ├── theme.json              # Optional manifest (publish mode, layout name)
 ├── templates/
 │   └── layout.scriban      # Main HTML layout
@@ -313,7 +314,7 @@ var result = await generator.GenerateAsync(config);</code></pre>
 
         <h3>Relative path handling</h3>
         <p>Nested pages need <code>../assets/css/site.css</code>. MDWeb computes a path prefix from nesting depth:</p>
-        <pre><code>var depth = page.OutputRelativePath.Count(c =&gt; c == '/');
+        <pre><code class="language-csharp">var depth = page.OutputRelativePath.Count(c =&gt; c == '/');
 var pathPrefix = depth == 0 ? "" : string.Concat(Enumerable.Repeat("../", depth));</code></pre>
 
         <h2 id="patterns">10. Design patterns reference</h2>
@@ -342,7 +343,7 @@ var pathPrefix = depth == 0 ? "" : string.Concat(Enumerable.Repeat("../", depth)
 
         <h2 id="running">11. Running &amp; extending</h2>
         <h3>Generate your site</h3>
-        <pre><code>dotnet run --project src/MDWeb.Cli -- \
+        <pre><code class="language-bash">dotnet run --project src/MDWeb.Cli -- \
   -s ./my-docs \
   -o ./site \
   -t ./themes/default \
@@ -361,7 +362,7 @@ var pathPrefix = depth == 0 ? "" : string.Concat(Enumerable.Repeat("../", depth)
         </ul>
 
         <h3>Adding a new pipeline step</h3>
-        <pre><code>public sealed class SitemapStep(IOutputWriter writer) : IGenerationStep
+        <pre><code class="language-csharp">public sealed class SitemapStep(IOutputWriter writer) : IGenerationStep
 {
     public string Name =&gt; "Generate Sitemap";
 
@@ -416,5 +417,7 @@ services.AddSingleton&lt;IGenerationStep, SitemapStep&gt;();</code></pre>
       </aside>
     </main>
   </div>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/docs.js"></script>
 </body>
 </html>
