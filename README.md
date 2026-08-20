@@ -146,7 +146,9 @@ See `sample-content/` for examples.
 
 ## Learn More
 
-Read **[TUTORIAL.md](./TUTORIAL.md)** for the full development guide — architecture, design patterns, and how every layer was built.
+- **[docs/index.html](./docs/index.html)** — project overview (architecture, features, quick start)
+- **[docs/tutorial.html](./docs/tutorial.html)** — full development tutorial (HTML)
+- **[TUTORIAL.md](./TUTORIAL.md)** — same tutorial in Markdown
 
 ## License
 

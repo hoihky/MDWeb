@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MDWeb — Static Site Generator</title>
+  <meta name="description" content="MDWeb turns folders of Markdown into beautiful documentation websites with navigation, search, syntax highlighting, Mermaid diagrams, PDF export, and watch mode.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <a href="index.html" class="brand">MDWeb</a>
+      <nav class="topbar-nav" aria-label="Primary">
+        <a href="index.html" class="is-active">Overview</a>
+        <a href="tutorial.html">Tutorial</a>
+        <a href="https://github.com/hoihky/MDWeb" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main class="portfolio-layout">
+      <div class="portfolio-main">
+        <section class="hero" id="top">
+          <div class="docs-hero-icon" aria-hidden="true">MD</div>
+          <div class="hero-text">
+            <h1>MDWeb</h1>
+            <p class="hero-tagline">
+              A static site generator that turns folders of Markdown into beautiful,
+              deployable documentation websites — with sidebar navigation, search, syntax
+              highlighting, Mermaid diagrams, internal link rewriting, PDF export, and watch mode.
+            </p>
+            <div class="hero-links">
+              <a href="tutorial.html">Read the tutorial →</a>
+              <a href="#quick-start">Quick start</a>
+              <a href="https://github.com/hoihky/MDWeb" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="purpose">
+          <h2 class="section-title">Purpose &amp; objectives</h2>
+          <p class="about-body">
+            MDWeb exists to make technical writing feel as natural in the repository as it does on the
+            published site. Authors keep Markdown in a folder tree — the same layout they use in GitHub,
+            VS Code, and local editors — and MDWeb produces a polished static website ready for GitHub Pages,
+            Netlify, or any static host.
+          </p>
+          <div class="career-grid">
+            <article class="career-card">
+              <h3>Author-friendly</h3>
+              <p>
+                Write plain Markdown with optional YAML front matter. Internal links can stay as
+                relative <code>.md</code> paths in source; MDWeb rewrites them to correct
+                <code>.html</code> output paths automatically.
+              </p>
+            </article>
+            <article class="career-card">
+              <h3>Developer-friendly</h3>
+              <p>
+                Built with clean architecture, dependency injection, and a pluggable pipeline.
+                Swap Markdig, Scriban templates, or individual steps without rewriting the core.
+              </p>
+            </article>
+            <article class="career-card">
+              <h3>Publish-ready</h3>
+              <p>
+                Ship documentation sites, technical ebooks, and WeChat article HTML from the same
+                toolchain — plus optional single-file PDF export via headless Chrome.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="features">
+          <h2 class="section-title">Features</h2>
+          <p class="section-lead">
+            Everything needed for long-form technical docs, from a single CLI command.
+          </p>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <h3>Folder-based content</h3>
+              <p>Recursive scanning builds sidebar navigation and page hierarchy from your directory structure.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Rich Markdown</h3>
+              <p>Tables, task lists, fenced code, emoji shortcodes, and Mermaid diagrams via Markdig.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Documentation theme</h3>
+              <p>Responsive layout with search, table of contents, Inter typography, and Atom One Dark code blocks.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Link rewriting</h3>
+              <p>Normalizes shortened internal links in source Markdown and resolves correct relative HTML paths in output.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Watch mode</h3>
+              <p>Rebuild automatically when Markdown or theme files change during local authoring.</p>
+            </article>
+            <article class="feature-card">
+              <h3>PDF export</h3>
+              <p>Combine all pages into one PDF using PuppeteerSharp and headless Chrome printing.</p>
+            </article>
+            <article class="feature-card">
+              <h3>WeChat theme</h3>
+              <p>Export inline-styled HTML fragments suitable for 微信公众号 article editors.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Custom footer</h3>
+              <p>Pass footer HTML via <code>--footer</code> or <code>--footer-file</code> on the CLI.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture">
+          <h2 class="section-title">Architecture</h2>
+          <p class="section-lead">
+            MDWeb follows <strong>Clean Architecture</strong> — four projects with clear boundaries and
+            interface-driven dependencies.
+          </p>
+          <div class="arch-stack" aria-label="Layer diagram">
+            <div class="arch-layer">
+              <strong>MDWeb.Cli</strong>
+              <span>Entry point · ASP.NET Core Generic Host · CLI argument parsing</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">▼</div>
+            <div class="arch-layer">
+              <strong>MDWeb.Application</strong>
+              <span>SiteGenerator facade · pipeline steps · navigation builder · SiteBuilder</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">▼</div>
+            <div class="arch-layer">
+              <strong>MDWeb.Core</strong>
+              <span>Domain models · ISiteGenerator · IMarkdownRenderer · IGenerationStep · …</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">▲ implements</div>
+            <div class="arch-layer">
+              <strong>MDWeb.Infrastructure</strong>
+              <span>Markdig · Scriban · filesystem I/O · themes · PDF export</span>
+            </div>
+          </div>
+          <table class="ebook-table">
+            <thead>
+              <tr>
+                <th>Interface</th>
+                <th>Responsibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>IContentReader</code></td>
+                <td>Scan source folder → content tree with front matter</td>
+              </tr>
+              <tr>
+                <td><code>IMarkdownRenderer</code></td>
+                <td>Markdown string → HTML fragment + heading list</td>
+              </tr>
+              <tr>
+                <td><code>ITemplateEngine</code></td>
+                <td>Scriban layout + page model → full HTML document</td>
+              </tr>
+              <tr>
+                <td><code>ILinkRewriter</code></td>
+                <td>Resolve internal anchor hrefs to correct output paths</td>
+              </tr>
+              <tr>
+                <td><code>IGenerationStep</code></td>
+                <td>One ordered step in the generation pipeline</td>
+              </tr>
+              <tr>
+                <td><code>ISiteGenerator</code></td>
+                <td>Facade that runs the full pipeline and returns a result</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="mechanism">
+          <h2 class="section-title">How it works</h2>
+          <p class="section-lead">
+            Generation is a <strong>Chain of Responsibility</strong> pipeline. Each step receives a
+            shared <code>SiteContext</code>, mutates state, and passes control to the next step.
+          </p>
+          <ol class="pipeline-list">
+            <li>
+              <strong>Read Content</strong>
+              <span>Walk the source tree, parse YAML front matter, build <code>MarkdownPage</code> objects.</span>
+            </li>
+            <li>
+              <strong>Normalize Markdown Links</strong>
+              <span>Rewrite internal link targets in source <code>.md</code> files to canonical relative paths.</span>
+            </li>
+            <li>
+              <strong>Render Markdown</strong>
+              <span>Convert each page to HTML via Markdig; extract table-of-contents headings.</span>
+            </li>
+            <li>
+              <strong>Rewrite Links</strong>
+              <span>Update anchor <code>href</code> attributes in rendered HTML to correct <code>.html</code> paths.</span>
+            </li>
+            <li>
+              <strong>Post-Process HTML</strong>
+              <span>Apply theme-specific HTML transforms (e.g. WeChat inline styling profile).</span>
+            </li>
+            <li>
+              <strong>Load Theme</strong>
+              <span>Parse Scriban templates from the theme directory.</span>
+            </li>
+            <li>
+              <strong>Generate Pages</strong>
+              <span>Wrap each page body in the layout template with navigation, TOC, and assets.</span>
+            </li>
+            <li>
+              <strong>Copy Assets</strong>
+              <span>Copy CSS, JavaScript, and vendor files into the output folder.</span>
+            </li>
+            <li>
+              <strong>Export PDF</strong>
+              <span>Optionally print all pages to a single PDF via PuppeteerSharp.</span>
+            </li>
+          </ol>
+          <p class="about-body">
+            The CLI uses <code>ISiteBuilder</code> (Builder pattern) to assemble a
+            <code>SiteConfiguration</code>, then calls <code>ISiteGenerator.GenerateAsync</code>.
+            Watch mode re-runs the same pipeline when files change.
+          </p>
+        </section>
+
+        <section id="quick-start">
+          <h2 class="section-title">Quick start</h2>
+          <pre><code>dotnet build
+
+dotnet run --project src/MDWeb.Cli -- \
+  --source ./sample-content \
+  --output ./output \
+  --theme ./themes/default \
+  --title "My Documentation"
+
+npx serve output</code></pre>
+          <p class="about-body">
+            Open the served URL in a browser. For Mermaid diagrams, use an HTTP server rather than
+            opening <code>file://</code> URLs directly.
+          </p>
+        </section>
+
+        <section id="learn-more">
+          <div class="cta-card">
+            <h3>Build MDWeb from scratch</h3>
+            <p>
+              The step-by-step tutorial explains every layer — domain models, Markdig rendering,
+              Scriban templates, the pipeline, CLI host, design patterns, and how to extend the generator.
+            </p>
+            <a href="tutorial.html">Open the full tutorial →</a>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <p>
+            <a href="tutorial.html">Tutorial</a>
+            · <a href="https://github.com/hoihky/MDWeb" target="_blank" rel="noopener">GitHub</a>
+            · Part of the <a href="https://hoihky.github.io/" target="_blank" rel="noopener">hoihky</a> open-source ecosystem
+          </p>
+        </footer>
+      </div>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#purpose">Purpose</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#mechanism">How it works</a></li>
+          <li><a href="#quick-start">Quick start</a></li>
+          <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

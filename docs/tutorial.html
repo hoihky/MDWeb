@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MDWeb Tutorial — Building a Static Site Generator</title>
+  <meta name="description" content="Step-by-step guide to MDWeb architecture, pipeline, design patterns, and extension points.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <a href="index.html" class="brand">MDWeb</a>
+      <nav class="topbar-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="tutorial.html" class="is-active">Tutorial</a>
+        <a href="https://github.com/hoihky/MDWeb" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main class="portfolio-layout doc-page">
+      <article class="portfolio-main doc-body">
+        <header class="doc-header">
+          <h1>Building MDWeb: A Static Site Generator Tutorial</h1>
+          <p class="section-lead" style="margin-top:0.5rem;">
+            This guide walks through designing and implementing <strong>MDWeb</strong> — a static site
+            generator that converts folders of Markdown into documentation websites using
+            <strong>C#</strong>, <strong>ASP.NET Core</strong> (Generic Host + DI), and classic design patterns.
+          </p>
+        </header>
+
+        <h2 id="toc">Table of contents</h2>
+        <ol>
+          <li><a href="#what-were-building">What we're building</a></li>
+          <li><a href="#architecture">Architecture design</a></li>
+          <li><a href="#development-plan">Development plan</a></li>
+          <li><a href="#step-1">Step 1: Solution setup</a></li>
+          <li><a href="#step-2">Step 2: Core domain layer</a></li>
+          <li><a href="#step-3">Step 3: Infrastructure layer</a></li>
+          <li><a href="#step-4">Step 4: Application pipeline</a></li>
+          <li><a href="#step-5">Step 5: CLI with ASP.NET Core Host</a></li>
+          <li><a href="#step-6">Step 6: Beautiful theme</a></li>
+          <li><a href="#patterns">Design patterns reference</a></li>
+          <li><a href="#running">Running &amp; extending</a></li>
+        </ol>
+
+        <h2 id="what-were-building">1. What we're building</h2>
+        <h3>Goals</h3>
+        <table class="ebook-table">
+          <thead>
+            <tr><th>Goal</th><th>How we achieve it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Read markdown from nested folders</td><td><code>FileSystemContentReader</code> walks the directory tree</td></tr>
+            <tr><td>Generate static HTML</td><td>Pipeline renders each page through a layout template</td></tr>
+            <tr><td>Beautiful documentation UI</td><td>Custom CSS theme with sidebar, TOC, and search</td></tr>
+            <tr><td>Good OOP &amp; testability</td><td>Interfaces in Core, implementations swappable via DI</td></tr>
+            <tr><td>Technical docs &amp; tutorials</td><td>Markdig extensions for code blocks, tables, task lists</td></tr>
+          </tbody>
+        </table>
+
+        <h3>High-level flow</h3>
+        <pre><code>Markdown Folder → Read Content → Normalize Links → Render Markdown
+  → Rewrite Links → Post-Process → Load Theme → Generate Pages
+  → Copy Assets → (optional) Export PDF → Static Website</code></pre>
+
+        <h2 id="architecture">2. Architecture design</h2>
+        <p>We follow <strong>Clean Architecture</strong> with four projects:</p>
+        <div class="arch-stack">
+          <div class="arch-layer"><strong>MDWeb.Cli</strong><span>Entry point, DI composition</span></div>
+          <div class="arch-arrow">▼</div>
+          <div class="arch-layer"><strong>MDWeb.Application</strong><span>SiteGenerator, pipeline steps, NavigationBuilder</span></div>
+          <div class="arch-arrow">▼</div>
+          <div class="arch-layer"><strong>MDWeb.Core</strong><span>Models, IContentReader, IMarkdownRenderer, IGenerationStep, …</span></div>
+          <div class="arch-arrow">▲ implements</div>
+          <div class="arch-layer"><strong>MDWeb.Infrastructure</strong><span>Markdig, Scriban, file I/O, themes, PDF</span></div>
+        </div>
+
+        <h3>Why this split?</h3>
+        <ul>
+          <li><strong>Core</strong> has zero dependencies — pure domain logic and contracts</li>
+          <li><strong>Application</strong> orchestrates the workflow without knowing about Markdig or Scriban</li>
+          <li><strong>Infrastructure</strong> contains all I/O and third-party library details</li>
+          <li><strong>Cli</strong> wires everything together using ASP.NET Core's DI container</li>
+        </ul>
+
+        <h3>Key interfaces</h3>
+        <table class="ebook-table">
+          <thead>
+            <tr><th>Interface</th><th>Responsibility</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>IContentReader</code></td><td>Scan source folder → content tree</td></tr>
+            <tr><td><code>IMarkdownRenderer</code></td><td>Markdown string → HTML</td></tr>
+            <tr><td><code>ITemplateEngine</code></td><td>Template + model → final HTML page</td></tr>
+            <tr><td><code>IThemeProvider</code></td><td>Copy CSS/JS assets to output</td></tr>
+            <tr><td><code>IOutputWriter</code></td><td>Write files to disk</td></tr>
+            <tr><td><code>IGenerationStep</code></td><td>One step in the pipeline</td></tr>
+            <tr><td><code>ISiteGenerator</code></td><td>Facade for the entire process</td></tr>
+            <tr><td><code>ISiteBuilder</code></td><td>Fluent configuration builder</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="development-plan">3. Development plan</h2>
+        <table class="ebook-table">
+          <thead>
+            <tr><th>Phase</th><th>Task</th><th>Output</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Create solution &amp; projects</td><td><code>MDWeb.sln</code>, 4 projects</td></tr>
+            <tr><td>2</td><td>Define domain models</td><td><code>ContentNode</code>, <code>MarkdownPage</code>, <code>SiteConfiguration</code></td></tr>
+            <tr><td>3</td><td>Define interfaces</td><td>Abstractions in <code>MDWeb.Core</code></td></tr>
+            <tr><td>4</td><td>Implement file reader</td><td><code>FileSystemContentReader</code></td></tr>
+            <tr><td>5</td><td>Implement markdown renderer</td><td><code>MarkdigMarkdownRenderer</code></td></tr>
+            <tr><td>6</td><td>Implement template engine</td><td><code>ScribanTemplateEngine</code></td></tr>
+            <tr><td>7</td><td>Build generation pipeline</td><td>Chained <code>IGenerationStep</code>s</td></tr>
+            <tr><td>8</td><td>Create CLI host</td><td><code>Microsoft.Extensions.Hosting</code></td></tr>
+            <tr><td>9</td><td>Design theme</td><td>Scriban layout + CSS</td></tr>
+            <tr><td>10</td><td>Sample content &amp; docs</td><td><code>sample-content/</code>, README</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="step-1">4. Step 1: Solution setup</h2>
+        <p>Create the solution and projects:</p>
+        <pre><code>dotnet new sln -n MDWeb
+dotnet new classlib -n MDWeb.Core -o src/MDWeb.Core
+dotnet new classlib -n MDWeb.Infrastructure -o src/MDWeb.Infrastructure
+dotnet new classlib -n MDWeb.Application -o src/MDWeb.Application
+dotnet new console -n MDWeb.Cli -o src/MDWeb.Cli
+
+dotnet sln add src/MDWeb.Core src/MDWeb.Infrastructure src/MDWeb.Application src/MDWeb.Cli
+
+dotnet add src/MDWeb.Infrastructure reference src/MDWeb.Core
+dotnet add src/MDWeb.Application reference src/MDWeb.Core
+dotnet add src/MDWeb.Cli reference src/MDWeb.Application src/MDWeb.Infrastructure</code></pre>
+        <p>Add NuGet packages for Markdig, Scriban, logging, and hosting (see repository <code>TUTORIAL.md</code> for the full package list).</p>
+
+        <h2 id="step-2">5. Step 2: Core domain layer</h2>
+        <h3>Composite pattern — content tree</h3>
+        <p>The filesystem maps naturally to a composite tree:</p>
+        <pre><code>public abstract class ContentNode
+{
+    public required string Name { get; init; }
+    public required string RelativePath { get; init; }
+    public string? Title { get; set; }
+    public int Order { get; set; }
+}
+
+public sealed class ContentFolder : ContentNode
+{
+    public List&lt;ContentNode&gt; Children { get; } = [];
+}
+
+public sealed class MarkdownPage : ContentNode
+{
+    public required string SourceFilePath { get; init; }
+    public string RawMarkdown { get; set; } = string.Empty;
+    public string HtmlContent { get; set; } = string.Empty;
+}</code></pre>
+        <ul>
+          <li><code>ContentFolder</code> = composite (contains children)</li>
+          <li><code>MarkdownPage</code> = leaf (one <code>.md</code> file)</li>
+        </ul>
+
+        <h3>Builder pattern — site configuration</h3>
+        <pre><code>var config = new SiteBuilder(manifestLoader)
+    .WithSource("./docs")
+    .WithOutput("./site")
+    .WithTheme("./themes/default")
+    .WithTitle("My API Docs")
+    .WithFooter("&lt;p&gt;Custom footer&lt;/p&gt;")
+    .Build();</code></pre>
+        <p>The builder validates required fields and returns an immutable <code>SiteConfiguration</code>.</p>
+
+        <h3>Site context</h3>
+        <p><code>SiteContext</code> is passed through every pipeline step, accumulating state:</p>
+        <pre><code>public sealed class SiteContext
+{
+    public required SiteConfiguration Configuration { get; init; }
+    public ContentFolder Root { get; set; } = null!;
+    public List&lt;MarkdownPage&gt; AllPages { get; } = [];
+    public MarkdownPage? HomePage { get; set; }
+}</code></pre>
+
+        <h2 id="step-3">6. Step 3: Infrastructure layer</h2>
+        <h3>Reading markdown files</h3>
+        <p><code>FileSystemContentReader</code> recursively walks the source directory:</p>
+        <ol>
+          <li>For each subfolder → create a <code>ContentFolder</code>, recurse</li>
+          <li>For each <code>*.md</code> file → create a <code>MarkdownPage</code>, read content</li>
+          <li>Parse YAML front matter (<code>title</code>, <code>order</code>)</li>
+          <li>Sort children (home page first, then by order, then alphabetically)</li>
+        </ol>
+        <pre><code>---
+title: Installation Guide
+order: 2
+---
+
+# Installation
+...</code></pre>
+
+        <h3>Strategy pattern — markdown rendering</h3>
+        <p><code>MarkdigMarkdownRenderer</code> implements <code>IMarkdownRenderer</code> with a shared pipeline factory:</p>
+        <pre><code>_pipeline = MarkdownPipelineFactory.CreateSitePipeline();
+// Advanced extensions, diagrams, GitHub heading IDs,
+// pipe/grid tables, task lists, emoji-only mapping, Bootstrap</code></pre>
+        <p>Swapping to another parser means implementing <code>IMarkdownRenderer</code> and registering it in DI.</p>
+
+        <h3>Strategy pattern — template engine</h3>
+        <p><code>ScribanTemplateEngine</code> loads <code>.scriban</code> templates from <code>themes/default/templates/</code>:</p>
+        <pre><code>scriptObject.Import(model, renamer: member =&gt; ToSnakeCase(member.Name));
+// Page body is injected after render to avoid Scriban re-indenting HTML</code></pre>
+        <p>Scriban is fast, lightweight, and ideal for static generation without the full Razor runtime.</p>
+
+        <h3>Output writer</h3>
+        <p><code>FileSystemOutputWriter</code> cleans the output directory, writes HTML preserving folder structure, and copies asset files.</p>
+
+        <h2 id="step-4">7. Step 4: Application pipeline</h2>
+        <h3>Chain of responsibility</h3>
+        <p>Each step implements <code>IGenerationStep</code>:</p>
+        <pre><code>public interface IGenerationStep
+{
+    string Name { get; }
+    Task ExecuteAsync(SiteContext context, CancellationToken cancellationToken = default);
+}</code></pre>
+
+        <p>The pipeline runs these steps in order:</p>
+        <table class="ebook-table">
+          <thead>
+            <tr><th>#</th><th>Step</th><th>What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><code>ReadContentStep</code></td><td>Build content tree from filesystem</td></tr>
+            <tr><td>2</td><td><code>NormalizeMarkdownLinksStep</code></td><td>Fix internal link targets in source <code>.md</code></td></tr>
+            <tr><td>3</td><td><code>RenderMarkdownStep</code></td><td>Convert all pages to HTML</td></tr>
+            <tr><td>4</td><td><code>RewriteLinksStep</code></td><td>Resolve anchor hrefs in HTML output</td></tr>
+            <tr><td>5</td><td><code>PostProcessHtmlStep</code></td><td>Theme-specific HTML transforms</td></tr>
+            <tr><td>6</td><td><code>LoadThemeStep</code></td><td>Parse Scriban templates</td></tr>
+            <tr><td>7</td><td><code>GeneratePagesStep</code></td><td>Render layout for each page</td></tr>
+            <tr><td>8</td><td><code>CopyAssetsStep</code></td><td>Copy CSS/JS to output</td></tr>
+            <tr><td>9</td><td><code>ExportPdfStep</code></td><td>Optionally export a single PDF</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Facade pattern — SiteGenerator</h3>
+        <pre><code>public async Task&lt;GenerationResult&gt; GenerateAsync(SiteConfiguration configuration, ...)
+{
+    outputWriter.SetOutputDirectory(configuration.OutputDirectory);
+    outputWriter.CleanOutputDirectory();
+
+    var context = new SiteContext { Configuration = configuration };
+    await pipeline.ExecuteAsync(context, cancellationToken);
+
+    return GenerationResult.Ok(...);
+}</code></pre>
+
+        <h3>Navigation builder</h3>
+        <p><code>NavigationBuilder</code> converts the content tree into a flat list for template rendering with depth-based indentation.</p>
+
+        <h2 id="step-5">8. Step 5: CLI with ASP.NET Core Host</h2>
+        <p>MDWeb uses the <strong>Generic Host</strong> for dependency injection and structured logging — even though it generates static files, not a web server:</p>
+        <pre><code>var host = Host.CreateDefaultBuilder()
+    .ConfigureServices(services =&gt;
+    {
+        services.AddMDWebApplication();
+        services.AddMDWebInfrastructure(themeDir);
+    })
+    .Build();
+
+var generator = host.Services.GetRequiredService&lt;ISiteGenerator&gt;();
+var result = await generator.GenerateAsync(config);</code></pre>
+
+        <h3>Dependency injection registration</h3>
+        <p><strong>Application</strong> registers <code>ISiteBuilder</code>, <code>ISiteGenerator</code>, and all <code>IGenerationStep</code> implementations.</p>
+        <p><strong>Infrastructure</strong> registers <code>IContentReader</code>, <code>IMarkdownRenderer</code>, <code>ITemplateEngine</code>, <code>IOutputWriter</code>, and theme services.</p>
+
+        <h2 id="step-6">9. Step 6: Beautiful theme</h2>
+        <p>A theme consists of:</p>
+        <pre><code>themes/default/
+├── theme.json              # Optional manifest (publish mode, layout name)
+├── templates/
+│   └── layout.scriban      # Main HTML layout
+└── assets/
+    ├── css/site.css
+    ├── js/site.js
+    └── vendor/             # highlight.js, mermaid, …</code></pre>
+
+        <h3>Layout template</h3>
+        <ul>
+          <li>Sticky top bar with site title and search</li>
+          <li>Sidebar with indented navigation</li>
+          <li>Main content with rendered markdown</li>
+          <li>Table of contents from page headings</li>
+          <li>Responsive collapsible sidebar on mobile</li>
+        </ul>
+
+        <h3>CSS design choices</h3>
+        <table class="ebook-table">
+          <thead>
+            <tr><th>Element</th><th>Design</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Typography</td><td>Inter (body) + JetBrains Mono (code)</td></tr>
+            <tr><td>Colors</td><td>Indigo accent on slate neutrals</td></tr>
+            <tr><td>Code blocks</td><td>Dark background, ligatures disabled for operator fidelity</td></tr>
+            <tr><td>Tables</td><td>Subtle shadow, zebra striping</td></tr>
+            <tr><td>TOC</td><td>Sticky right sidebar on desktop</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Relative path handling</h3>
+        <p>Nested pages need <code>../assets/css/site.css</code>. MDWeb computes a path prefix from nesting depth:</p>
+        <pre><code>var depth = page.OutputRelativePath.Count(c =&gt; c == '/');
+var pathPrefix = depth == 0 ? "" : string.Concat(Enumerable.Repeat("../", depth));</code></pre>
+
+        <h2 id="patterns">10. Design patterns reference</h2>
+        <table class="ebook-table">
+          <thead>
+            <tr><th>Pattern</th><th>Where</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Composite</strong></td><td><code>ContentFolder</code> / <code>MarkdownPage</code></td><td>Mirror nested folder structure</td></tr>
+            <tr><td><strong>Builder</strong></td><td><code>SiteBuilder</code></td><td>Fluent, validated configuration</td></tr>
+            <tr><td><strong>Strategy</strong></td><td><code>IMarkdownRenderer</code>, <code>ITemplateEngine</code></td><td>Swappable algorithms</td></tr>
+            <tr><td><strong>Chain of Responsibility</strong></td><td><code>IGenerationStep</code></td><td>Ordered, extensible processing</td></tr>
+            <tr><td><strong>Facade</strong></td><td><code>SiteGenerator</code></td><td>Simple API over complex subsystem</td></tr>
+            <tr><td><strong>Dependency Injection</strong></td><td>ASP.NET Core Host</td><td>Loose coupling, testability</td></tr>
+          </tbody>
+        </table>
+
+        <h3>SOLID principles applied</h3>
+        <ul>
+          <li><strong>S</strong> — Each pipeline step has one job</li>
+          <li><strong>O</strong> — Add new steps without modifying existing ones</li>
+          <li><strong>L</strong> — All <code>ContentNode</code> subtypes work in the tree uniformly</li>
+          <li><strong>I</strong> — Small, focused interfaces</li>
+          <li><strong>D</strong> — Application depends on Core abstractions, not Infrastructure</li>
+        </ul>
+
+        <h2 id="running">11. Running &amp; extending</h2>
+        <h3>Generate your site</h3>
+        <pre><code>dotnet run --project src/MDWeb.Cli -- \
+  -s ./my-docs \
+  -o ./site \
+  -t ./themes/default \
+  --title "My Project Docs"</code></pre>
+
+        <h3>Deploy</h3>
+        <p>Copy the output folder to any static host: GitHub Pages, Netlify, Vercel, Azure Static Web Apps, nginx, or IIS.</p>
+
+        <h3>Extension ideas</h3>
+        <ul>
+          <li><strong>Custom theme</strong> — Copy <code>themes/default/</code>, modify CSS and <code>layout.scriban</code></li>
+          <li><strong>PDF export</strong> — Use <code>--export-pdf</code> or <code>--pdf-only</code></li>
+          <li><strong>Watch mode</strong> — Add <code>--watch</code> for live rebuilds</li>
+          <li><strong>WeChat publishing</strong> — Use <code>themes/wechat</code> for inline-styled articles</li>
+          <li><strong>Plugins</strong> — Register new <code>IGenerationStep</code> implementations in DI</li>
+        </ul>
+
+        <h3>Adding a new pipeline step</h3>
+        <pre><code>public sealed class SitemapStep(IOutputWriter writer) : IGenerationStep
+{
+    public string Name =&gt; "Generate Sitemap";
+
+    public async Task ExecuteAsync(SiteContext context, CancellationToken ct)
+    {
+        var urls = context.AllPages.Select(p =&gt; p.OutputRelativePath);
+        var xml = BuildSitemapXml(urls);
+        await writer.WriteTextAsync("sitemap.xml", xml, ct);
+    }
+}
+
+// Register in DependencyInjection.cs:
+services.AddSingleton&lt;IGenerationStep, SitemapStep&gt;();</code></pre>
+
+        <h2 id="summary">Summary</h2>
+        <p>
+          MDWeb is a production-ready static site generator that scans nested Markdown folders,
+          renders beautiful HTML with navigation and TOC, uses clean architecture with proven design
+          patterns, runs on ASP.NET Core's hosting infrastructure, and is fully extensible through
+          interfaces and pipeline steps.
+        </p>
+        <p>
+          Start with <code>sample-content/</code>, run the CLI, and open <code>output/index.html</code>
+          to see the result. Return to the <a href="index.html">overview</a> for features and architecture at a glance.
+        </p>
+
+        <footer class="site-footer">
+          <p>
+            <a href="index.html">← Overview</a>
+            · <a href="https://github.com/hoihky/MDWeb" target="_blank" rel="noopener">GitHub</a>
+            · Source tutorial: <code>TUTORIAL.md</code>
+          </p>
+        </footer>
+      </article>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#what-were-building">What we're building</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#development-plan">Development plan</a></li>
+          <li class="toc-h3"><a href="#step-1">Solution setup</a></li>
+          <li class="toc-h3"><a href="#step-2">Core layer</a></li>
+          <li class="toc-h3"><a href="#step-3">Infrastructure</a></li>
+          <li class="toc-h3"><a href="#step-4">Pipeline</a></li>
+          <li class="toc-h3"><a href="#step-5">CLI host</a></li>
+          <li class="toc-h3"><a href="#step-6">Theme</a></li>
+          <li><a href="#patterns">Design patterns</a></li>
+          <li><a href="#running">Running &amp; extending</a></li>
+          <li><a href="#summary">Summary</a></li>
+        </ul>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>
