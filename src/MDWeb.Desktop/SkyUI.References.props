@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <AvaloniaVersion>12.1.1</AvaloniaVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../skyui/src/SkyUI.Core/SkyUI.Core.csproj" />
+    <ProjectReference Include="../../../skyui/src/SkyUI.Fonts/SkyUI.Fonts.csproj" />
+    <ProjectReference Include="../../../skyui/src/SkyUI.Icons/SkyUI.Icons.csproj" />
+    <ProjectReference Include="../../../skyui/src/SkyUI/SkyUI.csproj" />
+    <ProjectReference Include="../../../skyui/src/SkyUI.Themes.Sky/SkyUI.Themes.Sky.csproj" />
+  </ItemGroup>
+</Project>

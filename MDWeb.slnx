@@ -4,6 +4,7 @@
     <Project Path="src/MDWeb.Cli/MDWeb.Cli.csproj" />
     <Project Path="src/MDWeb.Core/MDWeb.Core.csproj" />
     <Project Path="src/MDWeb.Infrastructure/MDWeb.Infrastructure.csproj" />
+    <Project Path="src/MDWeb.Desktop/MDWeb.Desktop.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MDWeb.Tests/MDWeb.Tests.csproj" />
