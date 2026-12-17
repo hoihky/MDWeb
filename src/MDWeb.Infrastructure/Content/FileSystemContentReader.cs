@@ -59,6 +59,7 @@ public sealed class FileSystemContentReader(ILogger<FileSystemContentReader> log
             };
 
             ReadDirectory(sourceRoot, subDir, childFolder, excludePatterns, cancellationToken);
+            ApplyIndexTitle(childFolder);
             folder.Children.Add(childFolder);
         }
 
@@ -100,6 +101,28 @@ public sealed class FileSystemContentReader(ILogger<FileSystemContentReader> log
         foreach (var child in folder.Children.OfType<ContentFolder>())
         {
             SortChildren(child);
+        }
+    }
+
+    /// <summary>
+    /// A section folder takes its sidebar name from the index page title when
+    /// that title was set in front matter. Filename-derived titles are left alone.
+    /// </summary>
+    private static void ApplyIndexTitle(ContentFolder folder)
+    {
+        foreach (var page in folder.Children.OfType<MarkdownPage>())
+        {
+            if (!page.Name.Equals("index", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            if (page.FrontMatter.TryGetValue("title", out var title) && !string.IsNullOrWhiteSpace(title))
+            {
+                folder.Title = title;
+            }
+
+            return;
         }
     }
 

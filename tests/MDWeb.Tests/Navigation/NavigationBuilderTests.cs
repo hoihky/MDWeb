@@ -30,6 +30,27 @@ public class NavigationBuilderTests
     }
 
     [Fact]
+    public void Build_UsesNavFrontMatterForSidebarLabel()
+    {
+        var page = new MarkdownPage
+        {
+            Name = "index",
+            RelativePath = "part/index.md",
+            SourceFilePath = "/tmp/part/index.md",
+            Title = "第 1 部分：Vulkan 启动",
+            OutputRelativePath = "part/index.html"
+        };
+        page.FrontMatter["nav"] = "目录";
+
+        var root = new ContentFolder { Name = "root", RelativePath = string.Empty };
+        root.Children.Add(page);
+
+        var flat = NavigationBuilder.Flatten(NavigationBuilder.Build(root));
+
+        Assert.Contains(flat, i => i.Title == "目录" && i.Url == "part/index.html");
+    }
+
+    [Fact]
     public void CollectPages_GathersAllMarkdownPages()
     {
         var root = CreateSampleTree();

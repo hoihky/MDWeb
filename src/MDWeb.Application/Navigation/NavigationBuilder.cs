@@ -18,7 +18,7 @@ public static class NavigationBuilder
         {
             return new NavigationItem
             {
-                Title = page.Title ?? page.Name,
+                Title = NavLabel(page),
                 Url = page.OutputRelativePath,
                 IsActive = string.Equals(page.OutputRelativePath, activePagePath, StringComparison.OrdinalIgnoreCase)
             };
@@ -37,6 +37,20 @@ public static class NavigationBuilder
         }
 
         return item;
+    }
+
+    /// <summary>
+    /// Sidebar label. Front matter <c>nav</c> overrides the page title so a
+    /// section landing page can read “目录” while the folder still uses the full title.
+    /// </summary>
+    private static string NavLabel(MarkdownPage page)
+    {
+        if (page.FrontMatter.TryGetValue("nav", out var nav) && !string.IsNullOrWhiteSpace(nav))
+        {
+            return nav;
+        }
+
+        return page.Title ?? page.Name;
     }
 
     public static List<FlatNavItem> Flatten(NavigationItem root, int depth = 0)
