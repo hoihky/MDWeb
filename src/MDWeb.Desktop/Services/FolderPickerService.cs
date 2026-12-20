@@ -1,7 +1,6 @@
-using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using MDWeb.Desktop.Services.Abstractions;
-using SkyUI.Controls;
+using SastrugiUI.Controls;
 
 namespace MDWeb.Desktop.Services;
 
@@ -15,9 +14,9 @@ public sealed class FolderPickerService : IFolderPickerService
             return null;
         }
 
-        var folder = await SkyFilePicker.OpenFolderAsync(
+        var folder = await SastrugiFilePicker.OpenFolderAsync(
             desktop.MainWindow,
-            new SkyFilePickerOptions { Title = title });
+            new SastrugiFilePickerOptions { Title = title });
 
         return folder?.Path.LocalPath;
     }
@@ -30,9 +29,9 @@ public sealed class FolderPickerService : IFolderPickerService
             return null;
         }
 
-        var file = await SkyFilePicker.OpenFileAsync(
+        var file = await SastrugiFilePicker.OpenFileAsync(
             desktop.MainWindow,
-            SkyFilePickerOptions.AllFiles(title));
+            SastrugiFilePickerOptions.AllFiles(title));
 
         return file?.Path.LocalPath;
     }

@@ -6,9 +6,9 @@ using MDWeb.Desktop.Services.Abstractions;
 using MDWeb.Desktop.ViewModels;
 using MDWeb.Desktop.Views;
 using Microsoft.Extensions.DependencyInjection;
-using SkyUI.Core;
-using SkyUI.Core.Theming;
-using SkyUI.Themes.Sky;
+using SastrugiUI.Core;
+using SastrugiUI.Core.Theming;
+using SastrugiUI.Themes.Sastrugi;
 
 namespace MDWeb.Desktop;
 
@@ -23,10 +23,10 @@ public partial class App : Avalonia.Application
 
     public override void OnFrameworkInitializationCompleted()
     {
-        SkyTheme.Apply(this, new SkyThemeOptions
+        SastrugiTheme.Apply(this, new SastrugiThemeOptions
         {
-            AccentColor = SkyThemeProperties.GetAccentOverride(this),
-            Density = SkyThemeProperties.GetDensity(this),
+            AccentColor = SastrugiThemeProperties.GetAccentOverride(this),
+            Density = SastrugiThemeProperties.GetDensity(this),
         });
 
         var services = new ServiceCollection();

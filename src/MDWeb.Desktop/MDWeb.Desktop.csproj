@@ -20,7 +20,7 @@
     <PackageReference Include="Avalonia.Controls.WebView" Version="12.1.0" />
   </ItemGroup>
 
-  <Import Project="SkyUI.References.props" />
+  <Import Project="SastrugiUI.References.props" />
 
   <ItemGroup>
     <ProjectReference Include="..\MDWeb.Application\MDWeb.Application.csproj" />

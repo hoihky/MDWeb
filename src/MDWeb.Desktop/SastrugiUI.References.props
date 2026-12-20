@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <AvaloniaVersion>12.1.1</AvaloniaVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../SastrugiUI/src/SastrugiUI.Core/SastrugiUI.Core.csproj" />
+    <ProjectReference Include="../../../SastrugiUI/src/SastrugiUI.Fonts/SastrugiUI.Fonts.csproj" />
+    <ProjectReference Include="../../../SastrugiUI/src/SastrugiUI.Icons/SastrugiUI.Icons.csproj" />
+    <ProjectReference Include="../../../SastrugiUI/src/SastrugiUI/SastrugiUI.csproj" />
+    <ProjectReference Include="../../../SastrugiUI/src/SastrugiUI.Themes.Sastrugi/SastrugiUI.Themes.Sastrugi.csproj" />
+  </ItemGroup>
+</Project>

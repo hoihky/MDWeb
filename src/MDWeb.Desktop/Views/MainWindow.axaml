@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:sky="https://skyui.dev"
-        xmlns:icons="using:SkyUI.Icons"
+        xmlns:sastrugi="https://sastrugiui.dev"
+        xmlns:icons="using:SastrugiUI.Icons"
         xmlns:vm="using:MDWeb.Desktop.ViewModels"
         xmlns:models="using:MDWeb.Desktop.Models"
         x:Class="MDWeb.Desktop.Views.MainWindow"
@@ -11,8 +11,8 @@
         Height="800"
         MinWidth="1040"
         MinHeight="680"
-        Background="{DynamicResource SkyBackgroundBrush}"
-        FontFamily="{DynamicResource SkyFontFamilyUi}">
+        Background="{DynamicResource SastrugiBackgroundBrush}"
+        FontFamily="{DynamicResource SastrugiFontFamilyUi}">
   <Window.Styles>
     <Style Selector="TextBox">
       <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
@@ -24,131 +24,131 @@
     <Border Grid.Column="0"
             MinWidth="320"
             Padding="20"
-            Background="{DynamicResource SkySurfaceBrush}"
-            BorderBrush="{DynamicResource SkyBorderBrush}"
+            Background="{DynamicResource SastrugiSurfaceBrush}"
+            BorderBrush="{DynamicResource SastrugiBorderBrush}"
             BorderThickness="0,0,1,0">
       <ScrollViewer HorizontalScrollBarVisibility="Disabled"
                     VerticalScrollBarVisibility="Auto">
         <StackPanel Spacing="18">
           <StackPanel Spacing="6">
-            <TextBlock Classes="sky-feature-heading" Text="MDWeb Studio" />
-            <TextBlock Classes="sky-body"
+            <TextBlock Classes="sastrugi-feature-heading" Text="MDWeb Studio" />
+            <TextBlock Classes="sastrugi-body"
                        Text="Generate static documentation sites from markdown and preview the result."
                        TextWrapping="Wrap"
-                       Foreground="{DynamicResource SkyTextSecondaryBrush}" />
+                       Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
           </StackPanel>
 
-          <sky:SkyCard Header="Project">
+          <sastrugi:SastrugiCard Header="Project">
             <StackPanel Spacing="14">
-              <sky:SkyFormField Label="Source folder" IsRequired="True">
+              <sastrugi:SastrugiFormField Label="Source folder" IsRequired="True">
                 <StackPanel Spacing="6">
-                  <TextBox Classes="sky"
+                  <TextBox Classes="sastrugi"
                            Text="{Binding SourceDirectory}"
                            PlaceholderText="Folder containing markdown content"
                            TextWrapping="Wrap" />
-                  <Button Classes="sky sky-subtle"
+                  <Button Classes="sastrugi sastrugi-subtle"
                           HorizontalAlignment="Right"
                           Content="Browse source"
                           Command="{Binding BrowseSourceCommand}" />
                 </StackPanel>
-              </sky:SkyFormField>
+              </sastrugi:SastrugiFormField>
 
-              <sky:SkyFormField Label="Output folder" IsRequired="True">
+              <sastrugi:SastrugiFormField Label="Output folder" IsRequired="True">
                 <StackPanel Spacing="6">
-                  <TextBox Classes="sky"
+                  <TextBox Classes="sastrugi"
                            Text="{Binding OutputDirectory}"
                            PlaceholderText="Generated HTML output"
                            TextWrapping="Wrap" />
-                  <Button Classes="sky sky-subtle"
+                  <Button Classes="sastrugi sastrugi-subtle"
                           HorizontalAlignment="Right"
                           Content="Browse output"
                           Command="{Binding BrowseOutputCommand}" />
                 </StackPanel>
-              </sky:SkyFormField>
+              </sastrugi:SastrugiFormField>
 
-              <sky:SkyFormField Label="Site title">
-                <TextBox Classes="sky"
+              <sastrugi:SastrugiFormField Label="Site title">
+                <TextBox Classes="sastrugi"
                          Text="{Binding SiteTitle}"
                          PlaceholderText="Documentation" />
-              </sky:SkyFormField>
+              </sastrugi:SastrugiFormField>
             </StackPanel>
-          </sky:SkyCard>
+          </sastrugi:SastrugiCard>
 
-          <sky:SkyCard Header="Theme">
+          <sastrugi:SastrugiCard Header="Theme">
             <StackPanel Spacing="12">
-              <sky:SkyFormField Label="Bundled theme" IsRequired="True">
-                <ComboBox Classes="sky"
+              <sastrugi:SastrugiFormField Label="Bundled theme" IsRequired="True">
+                <ComboBox Classes="sastrugi"
                           ItemsSource="{Binding BundledThemes}"
                           SelectedItem="{Binding SelectedTheme}"
                           PlaceholderText="Select a bundled theme" />
-              </sky:SkyFormField>
+              </sastrugi:SastrugiFormField>
 
-              <sky:SkyFormField Label="Theme folder"
+              <sastrugi:SastrugiFormField Label="Theme folder"
                                 Hint="Updated when you pick a bundled theme, or browse for a custom theme.">
                 <StackPanel Spacing="6">
-                  <TextBox Classes="sky"
+                  <TextBox Classes="sastrugi"
                            Text="{Binding ThemeDirectory}"
                            PlaceholderText="Path to MDWeb theme"
                            TextWrapping="Wrap" />
-                  <Button Classes="sky sky-subtle"
+                  <Button Classes="sastrugi sastrugi-subtle"
                           HorizontalAlignment="Right"
                           Content="Browse custom theme"
                           Command="{Binding BrowseThemeCommand}" />
                 </StackPanel>
-              </sky:SkyFormField>
+              </sastrugi:SastrugiFormField>
             </StackPanel>
-          </sky:SkyCard>
+          </sastrugi:SastrugiCard>
 
-          <sky:SkyCard Header="Footer">
+          <sastrugi:SastrugiCard Header="Footer">
             <StackPanel Spacing="12">
-              <CheckBox Classes="sky"
+              <CheckBox Classes="sastrugi"
                         Content="Use custom footer"
                         IsChecked="{Binding UseCustomFooter}" />
 
-              <sky:SkyFormField Label="Footer HTML"
+              <sastrugi:SastrugiFormField Label="Footer HTML"
                                 Hint="Inline HTML takes priority over footer file. Leave empty to use the file below or the MDWeb default."
                                 IsEnabled="{Binding UseCustomFooter}">
-                <TextBox Classes="sky"
+                <TextBox Classes="sastrugi"
                          Text="{Binding CustomFooterHtml}"
                          AcceptsReturn="True"
                          TextWrapping="Wrap"
                          MinHeight="88"
                          PlaceholderText="&lt;p&gt;Generated by &lt;strong&gt;MDWeb&lt;/strong&gt;&lt;/p&gt;" />
-              </sky:SkyFormField>
+              </sastrugi:SastrugiFormField>
 
-              <sky:SkyFormField Label="Footer file"
+              <sastrugi:SastrugiFormField Label="Footer file"
                                 Hint="Used when footer HTML above is empty."
                                 IsEnabled="{Binding UseCustomFooter}">
                 <StackPanel Spacing="6">
-                  <TextBox Classes="sky"
+                  <TextBox Classes="sastrugi"
                            Text="{Binding FooterFilePath}"
                            PlaceholderText="Path to an HTML fragment file"
                            TextWrapping="Wrap" />
-                  <Button Classes="sky sky-subtle"
+                  <Button Classes="sastrugi sastrugi-subtle"
                           HorizontalAlignment="Right"
                           Content="Browse footer file"
                           Command="{Binding BrowseFooterFileCommand}" />
                 </StackPanel>
-              </sky:SkyFormField>
+              </sastrugi:SastrugiFormField>
             </StackPanel>
-          </sky:SkyCard>
+          </sastrugi:SastrugiCard>
 
           <StackPanel Orientation="Horizontal" Spacing="8">
-            <Button Classes="sky sky-primary"
+            <Button Classes="sastrugi sastrugi-primary"
                     Content="Generate site"
                     Command="{Binding GenerateCommand}"
                     IsEnabled="{Binding CanGenerate}" />
-            <Button Classes="sky sky-outlined"
+            <Button Classes="sastrugi sastrugi-outlined"
                     Content="Preview"
                     Command="{Binding PreviewCommand}"
                     IsEnabled="{Binding CanPreview}" />
           </StackPanel>
 
           <StackPanel Spacing="8">
-            <TextBlock Classes="sky-section-title" Text="Activity log" />
-            <Border BorderBrush="{DynamicResource SkyBorderBrush}"
+            <TextBlock Classes="sastrugi-section-title" Text="Activity log" />
+            <Border BorderBrush="{DynamicResource SastrugiBorderBrush}"
                     BorderThickness="1"
-                    Background="{DynamicResource SkyBackgroundBrush}"
+                    Background="{DynamicResource SastrugiBackgroundBrush}"
                     MinHeight="160"
                     CornerRadius="0">
               <ListBox x:Name="ActivityLogList"
@@ -161,7 +161,7 @@
                     <TextBlock Text="{Binding DisplayText}"
                                TextWrapping="Wrap"
                                Margin="0,2"
-                               Foreground="{DynamicResource SkyTextSecondaryBrush}" />
+                               Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
                   </DataTemplate>
                 </ListBox.ItemTemplate>
               </ListBox>
@@ -173,32 +173,32 @@
 
     <GridSplitter Grid.Column="1"
                   ResizeDirection="Columns"
-                  Background="{DynamicResource SkyBorderBrush}" />
+                  Background="{DynamicResource SastrugiBorderBrush}" />
 
     <Grid Grid.Column="2"
           MinWidth="360"
           RowDefinitions="Auto,*,Auto">
       <Border Grid.Row="0"
               Padding="16,12"
-              Background="{DynamicResource SkySurfaceBrush}"
-              BorderBrush="{DynamicResource SkyBorderBrush}"
+              Background="{DynamicResource SastrugiSurfaceBrush}"
+              BorderBrush="{DynamicResource SastrugiBorderBrush}"
               BorderThickness="0,0,0,1">
         <Grid ColumnDefinitions="*,Auto,Auto,Auto">
           <StackPanel Grid.Column="0" Spacing="2">
-            <TextBlock Classes="sky-section-title" Text="Preview" />
-            <TextBlock Classes="sky-caption"
+            <TextBlock Classes="sastrugi-section-title" Text="Preview" />
+            <TextBlock Classes="sastrugi-caption"
                        Text="{Binding PreviewSource, TargetNullValue='Generate a site to preview HTML output'}"
-                       Foreground="{DynamicResource SkyTextSecondaryBrush}"
+                       Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
                        TextTrimming="CharacterEllipsis" />
           </StackPanel>
           <Button Grid.Column="1"
-                  Classes="sky sky-outlined"
+                  Classes="sastrugi sastrugi-outlined"
                   Margin="8,0,0,0"
                   Command="{Binding RefreshPreviewCommand}"
                   IsEnabled="{Binding CanPreview}"
                   Content="Refresh" />
           <Button Grid.Column="2"
-                  Classes="sky sky-outlined"
+                  Classes="sastrugi sastrugi-outlined"
                   Margin="8,0,0,0"
                   Command="{Binding OpenInBrowserCommand}"
                   IsEnabled="{Binding CanPreview}"
@@ -210,24 +210,24 @@
               Margin="12"
               CornerRadius="8"
               ClipToBounds="True"
-              BorderBrush="{DynamicResource SkyBorderBrush}"
+              BorderBrush="{DynamicResource SastrugiBorderBrush}"
               BorderThickness="1"
-              Background="{DynamicResource SkyBackgroundBrush}">
+              Background="{DynamicResource SastrugiBackgroundBrush}">
         <Panel>
           <NativeWebView Source="{Binding PreviewSource}" />
           <Border IsVisible="{Binding !HasGeneratedSite}"
-                  Background="{DynamicResource SkyBackgroundBrush}"
+                  Background="{DynamicResource SastrugiBackgroundBrush}"
                   HorizontalAlignment="Stretch"
                   VerticalAlignment="Stretch">
             <StackPanel HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         Spacing="8"
                         Margin="24">
-              <icons:SkyIcon Kind="LayoutGrid" Size="Large" />
-              <TextBlock Classes="sky-body"
+              <icons:SastrugiIcon Kind="LayoutGrid" Size="Large" />
+              <TextBlock Classes="sastrugi-body"
                          Text="Your generated site preview will appear here."
                          TextAlignment="Center"
-                         Foreground="{DynamicResource SkyTextSecondaryBrush}" />
+                         Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
             </StackPanel>
           </Border>
         </Panel>
@@ -235,12 +235,12 @@
 
       <Border Grid.Row="2"
               Padding="16,10"
-              Background="{DynamicResource SkySurfaceBrush}"
-              BorderBrush="{DynamicResource SkyBorderBrush}"
+              Background="{DynamicResource SastrugiSurfaceBrush}"
+              BorderBrush="{DynamicResource SastrugiBorderBrush}"
               BorderThickness="0,1,0,0">
         <TextBlock Text="{Binding StatusMessage}"
-                   Classes="sky-caption"
-                   Foreground="{DynamicResource SkyTextSecondaryBrush}" />
+                   Classes="sastrugi-caption"
+                   Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
       </Border>
     </Grid>
   </Grid>
