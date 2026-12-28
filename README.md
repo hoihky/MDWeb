@@ -147,6 +147,8 @@ See `sample-content/` for examples.
 ## Learn More
 
 - **[docs/index.html](./docs/index.html)** — project overview (architecture, features, quick start)
+- **[docs/index.zh-Hans.html](./docs/index.zh-Hans.html)** — 简体中文介绍
+- **[docs/index.zh-Hant.html](./docs/index.zh-Hant.html)** — 繁體中文介紹
 - **[docs/tutorial.html](./docs/tutorial.html)** — full development tutorial (HTML)
 - **[TUTORIAL.md](./TUTORIAL.md)** — same tutorial in Markdown
 

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MDWeb — 靜態網站產生器</title>
+  <meta name="description" content="MDWeb 將 Markdown 資料夾轉換為精美的文件網站，提供導覽、搜尋、語法醒目提示、Mermaid 圖表、PDF 匯出與監視模式。">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="zh-Hans" href="index.zh-Hans.html">
+  <link rel="alternate" hreflang="zh-Hant" href="index.zh-Hant.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <a href="index.zh-Hant.html" class="brand">MDWeb</a>
+      <nav class="topbar-nav" aria-label="主要導覽">
+        <a href="index.zh-Hant.html" class="is-active">概覽</a>
+        <a href="tutorial.html">教學</a>
+        <a href="https://github.com/hoihky/MDWeb" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="lang-switch" aria-label="語言">
+        <a href="index.html" hreflang="en" lang="en">EN</a>
+        <a href="index.zh-Hans.html" hreflang="zh-Hans" lang="zh-Hans">簡</a>
+        <a href="index.zh-Hant.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁</a>
+      </div>
+    </header>
+
+    <main class="portfolio-layout">
+      <div class="portfolio-main">
+        <section class="hero" id="top">
+          <div class="docs-hero-icon" aria-hidden="true">MD</div>
+          <div class="hero-text">
+            <h1>MDWeb</h1>
+            <p class="hero-tagline">
+              一款靜態網站產生器：把 Markdown 資料夾變成美觀、可部署的文件網站 —
+              支援側邊欄導覽、搜尋、語法醒目提示、Mermaid 圖表、內部連結改寫、PDF 匯出與監視模式。
+            </p>
+            <div class="hero-links">
+              <a href="tutorial.html">閱讀教學 →</a>
+              <a href="#quick-start">快速上手</a>
+              <a href="https://github.com/hoihky/MDWeb" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="purpose">
+          <h2 class="section-title">目標與定位</h2>
+          <p class="about-body">
+            MDWeb 希望讓技術寫作在儲存庫裡與發布網站上同樣自然。作者繼續用資料夾樹組織 Markdown —
+            與 GitHub、VS Code、本機編輯器中的結構一致 — MDWeb 再產生可託管到 GitHub Pages、
+            Netlify 或任意靜態主機的精美網站。
+          </p>
+          <div class="career-grid">
+            <article class="career-card">
+              <h3>面向作者</h3>
+              <p>
+                使用純 Markdown，可選 YAML front matter。原始檔中的內部連結可保持相對
+                <code>.md</code> 路徑；MDWeb 會自動改寫為正確的 <code>.html</code> 輸出路徑。
+              </p>
+            </article>
+            <article class="career-card">
+              <h3>面向開發者</h3>
+              <p>
+                基於整潔架構、相依性注入與可插拔管線建置。可替換 Markdig、Scriban 範本或單一步驟，
+                而無需重寫核心。
+              </p>
+            </article>
+            <article class="career-card">
+              <h3>可直接發布</h3>
+              <p>
+                同一套工具鏈可產出文件網站、技術電子書與微信公眾號文章 HTML —
+                還可選透過無頭 Chrome 匯出單檔 PDF。
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="features">
+          <h2 class="section-title">功能特色</h2>
+          <p class="section-lead">
+            一條 CLI 命令即可滿足長篇技術文件所需。
+          </p>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <h3>以資料夾為基礎的內容</h3>
+              <p>遞迴掃描目錄結構，自動建置側邊欄導覽與頁面層級。</p>
+            </article>
+            <article class="feature-card">
+              <h3>豐富的 Markdown</h3>
+              <p>表格、工作清單、圍欄程式碼、emoji shortcode，以及基於 Markdig 的 Mermaid 圖表。</p>
+            </article>
+            <article class="feature-card">
+              <h3>文件主題</h3>
+              <p>回應式版面，含搜尋、目錄、Inter 字型與 Atom One Dark 程式碼區塊。</p>
+            </article>
+            <article class="feature-card">
+              <h3>連結改寫</h3>
+              <p>正規化原始 Markdown 中的短內部連結，並解析到正確的相對 HTML 路徑。</p>
+            </article>
+            <article class="feature-card">
+              <h3>監視模式</h3>
+              <p>本機寫作時，Markdown 或主題檔案變更會自動重新產生。</p>
+            </article>
+            <article class="feature-card">
+              <h3>PDF 匯出</h3>
+              <p>透過 PuppeteerSharp 與無頭 Chrome 列印，將全部頁面合併為一個 PDF。</p>
+            </article>
+            <article class="feature-card">
+              <h3>微信主題</h3>
+              <p>匯出適合微信公眾號編輯器的內嵌樣式 HTML 片段。</p>
+            </article>
+            <article class="feature-card">
+              <h3>自訂頁尾</h3>
+              <p>透過 CLI 的 <code>--footer</code> 或 <code>--footer-file</code> 傳入頁尾 HTML。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture">
+          <h2 class="section-title">架構</h2>
+          <p class="section-lead">
+            MDWeb 遵循<strong>整潔架構</strong> — 四個專案邊界清晰，相依性面向介面。
+          </p>
+          <div class="arch-stack" aria-label="分層示意">
+            <div class="arch-layer">
+              <strong>MDWeb.Cli</strong>
+              <span>入口 · ASP.NET Core Generic Host · CLI 參數解析</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">▼</div>
+            <div class="arch-layer">
+              <strong>MDWeb.Application</strong>
+              <span>SiteGenerator 門面 · 管線步驟 · 導覽建置 · SiteBuilder</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">▼</div>
+            <div class="arch-layer">
+              <strong>MDWeb.Core</strong>
+              <span>領域模型 · ISiteGenerator · IMarkdownRenderer · IGenerationStep · …</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">▲ 實作</div>
+            <div class="arch-layer">
+              <strong>MDWeb.Infrastructure</strong>
+              <span>Markdig · Scriban · 檔案系統 I/O · 主題 · PDF 匯出</span>
+            </div>
+          </div>
+          <table class="ebook-table">
+            <thead>
+              <tr>
+                <th>介面</th>
+                <th>職責</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>IContentReader</code></td>
+                <td>掃描來源目錄 → 帶 front matter 的內容樹</td>
+              </tr>
+              <tr>
+                <td><code>IMarkdownRenderer</code></td>
+                <td>Markdown 字串 → HTML 片段 + 標題清單</td>
+              </tr>
+              <tr>
+                <td><code>ITemplateEngine</code></td>
+                <td>Scriban 版面 + 頁面模型 → 完整 HTML 文件</td>
+              </tr>
+              <tr>
+                <td><code>ILinkRewriter</code></td>
+                <td>將內部錨點 href 解析為正確輸出路徑</td>
+              </tr>
+              <tr>
+                <td><code>IGenerationStep</code></td>
+                <td>產生管線中的一個有序步驟</td>
+              </tr>
+              <tr>
+                <td><code>ISiteGenerator</code></td>
+                <td>執行完整管線並回傳結果的門面</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="mechanism">
+          <h2 class="section-title">運作原理</h2>
+          <p class="section-lead">
+            產生過程是一條<strong>職責鏈</strong>管線。每一步接收共用的
+            <code>SiteContext</code>，修改狀態，再交給下一步。
+          </p>
+          <ol class="pipeline-list">
+            <li>
+              <strong>讀取內容</strong>
+              <span>遍歷來源目錄樹，解析 YAML front matter，建置 <code>MarkdownPage</code> 物件。</span>
+            </li>
+            <li>
+              <strong>正規化 Markdown 連結</strong>
+              <span>將來源 <code>.md</code> 中的內部連結目標改寫為規範相對路徑。</span>
+            </li>
+            <li>
+              <strong>轉譯 Markdown</strong>
+              <span>透過 Markdig 轉為 HTML，並擷取目錄標題。</span>
+            </li>
+            <li>
+              <strong>改寫連結</strong>
+              <span>更新轉譯 HTML 中錨點 <code>href</code> 為正確的 <code>.html</code> 路徑。</span>
+            </li>
+            <li>
+              <strong>後處理 HTML</strong>
+              <span>套用主題相關的 HTML 變換（例如微信內嵌樣式設定）。</span>
+            </li>
+            <li>
+              <strong>載入主題</strong>
+              <span>從主題目錄解析 Scriban 範本。</span>
+            </li>
+            <li>
+              <strong>產生頁面</strong>
+              <span>將每個頁面正文套入版面範本，並附帶導覽、目錄與資源。</span>
+            </li>
+            <li>
+              <strong>複製資源</strong>
+              <span>將 CSS、JavaScript 與第三方檔案複製到輸出目錄。</span>
+            </li>
+            <li>
+              <strong>匯出 PDF</strong>
+              <span>可選地透過 PuppeteerSharp 將全部頁面列印為單一 PDF。</span>
+            </li>
+          </ol>
+          <p class="about-body">
+            CLI 使用 <code>ISiteBuilder</code>（建造者模式）組裝
+            <code>SiteConfiguration</code>，再呼叫 <code>ISiteGenerator.GenerateAsync</code>。
+            監視模式在檔案變更時重新執行同一條管線。
+          </p>
+        </section>
+
+        <section id="quick-start">
+          <h2 class="section-title">快速上手</h2>
+          <pre><code class="language-bash">dotnet build
+
+dotnet run --project src/MDWeb.Cli -- \
+  --source ./sample-content \
+  --output ./output \
+  --theme ./themes/default \
+  --title "我的文件"
+
+npx serve output</code></pre>
+          <p class="about-body">
+            在瀏覽器中開啟本機服務網址。若使用 Mermaid 圖表，請透過 HTTP 服務存取，
+            不要直接開啟 <code>file://</code> URL。
+          </p>
+        </section>
+
+        <section id="learn-more">
+          <div class="cta-card">
+            <h3>從零建置 MDWeb</h3>
+            <p>
+              逐步教學說明每一層 — 領域模型、Markdig 轉譯、Scriban 範本、管線、CLI 宿主、
+              設計模式，以及如何擴充產生器。（教學目前為英文）
+            </p>
+            <a href="tutorial.html">開啟完整教學 →</a>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <p>
+            <a href="tutorial.html">教學</a>
+            · <a href="https://github.com/hoihky/MDWeb" target="_blank" rel="noopener">GitHub</a>
+            · 屬於 <a href="https://hoihky.github.io/" target="_blank" rel="noopener">hoihky</a> 開源生態
+          </p>
+        </footer>
+      </div>
+
+      <aside class="toc" aria-label="本頁目錄">
+        <p class="toc-title">本頁目錄</p>
+        <ul>
+          <li><a href="#purpose">目標</a></li>
+          <li><a href="#features">功能</a></li>
+          <li><a href="#architecture">架構</a></li>
+          <li><a href="#mechanism">原理</a></li>
+          <li><a href="#quick-start">上手</a></li>
+          <li><a href="tutorial.html">教學</a></li>
+        </ul>
+      </aside>
+    </main>
+  </div>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/docs.js"></script>
+</body>
+</html>

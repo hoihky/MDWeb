@@ -14,8 +14,16 @@
   --toc-width: 220px;
   --radius: 10px;
   --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(15, 23, 42, 0.04);
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "Noto Sans SC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html[lang="zh-Hans"] {
+  --font-sans: "Noto Sans SC", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+html[lang="zh-Hant"] {
+  --font-sans: "Noto Sans TC", "Inter", system-ui, -apple-system, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -625,16 +633,41 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   .portfolio-layout .toc { display: none; }
 }
 
-.topbar-nav a.lang-switch {
-  padding: 0.25rem 0.6rem;
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  margin-left: 0.25rem;
+}
+
+.lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  padding: 0.2rem 0.55rem;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--bg);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
 }
 
-.topbar-nav a.lang-switch:hover {
+.lang-switch a:hover {
   border-color: #c7d2fe;
   background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.lang-switch a[aria-current="page"] {
+  border-color: #c7d2fe;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 @media (max-width: 600px) {
